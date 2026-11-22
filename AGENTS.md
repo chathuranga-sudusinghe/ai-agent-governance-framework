@@ -1,5 +1,5 @@
 <!--
-COMMON AGENTS.md - version 1.4 (2026-11-22)
+COMMON AGENTS.md - version 2.0.0 (2026-11-22)
 
 For AI/ML engineering projects. Copy to the project root as AGENTS.md and delete this comment.
 Sections 1-10 and 13 are the common core; record any project deviation in Section 11.1. Complete
