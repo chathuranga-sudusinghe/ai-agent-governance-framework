@@ -63,4 +63,5 @@ The template version and date are in the opening comment of `AGENTS.md`, and rel
 | Path | Content |
 | --- | --- |
 | `AGENTS.md` | The template |
+| `CHANGELOG.md` | Release history |
 | `README.md` | This file |
