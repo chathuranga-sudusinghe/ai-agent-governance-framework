@@ -2,6 +2,21 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). Each release is tagged on `main`.
 
+## v2.1.0 (2026-11-26)
+
+Design decisions now rest on published standards, and each project keeps a list of the sources it relies on. Section numbers are unchanged, so projects on v2.0.0 can update the shared sections without replacing the whole file.
+
+### Added
+
+- Section 8.5, Standards and references: design decisions on security, data handling, architecture, performance, dependencies, testing and agent or model behavior follow published standards and official documentation. AI tools show each reference in chat with its version, section and whether it states a requirement or a recommendation, and say so when no standard applies.
+- A project reference list, `docs/references.md`, updated in the same PR as the change that uses a reference. A project creates the file when it records its first reference.
+- A narrow exception for reading public documentation: AI tools may search and read public documentation for references relevant to the task without per-run approval, within an approved scope or in read-only planning, proposals and reviews the owner asked for. Search terms stay generic, nothing from the repository is sent, and redirects stay on public documentation pages. Downloads, installs, direct API requests and sign-in flows still need approval.
+
+### Changed
+
+- Sections 3, 4.2, 4.4, 5.1, 6.1, 7.1, 11.2 and 13 were updated to match: the permission tiers, the implementation rule, the handoff, the network rules, the layout, the project profile and the enforcement checks.
+- The README describes the new rules and adds an adoption step for `docs/references.md`.
+
 ## v2.0.0 (2026-11-22)
 
 The template was rewritten for AI/ML engineering projects and reorganized so that each rule appears in one place. Section numbers changed, so projects copying this version should replace their whole `AGENTS.md` rather than patch it.
