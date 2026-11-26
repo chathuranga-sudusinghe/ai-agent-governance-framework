@@ -1,5 +1,5 @@
 <!--
-COMMON AGENTS.md - version 2.0.0 (2026-11-22)
+COMMON AGENTS.md - version 2.1.0 (2026-11-26)
 
 For AI/ML engineering projects. Copy to the project root as AGENTS.md and delete this comment.
 Sections 1-10 and 13 are the common core; record any project deviation in Section 11.1. Complete
@@ -31,8 +31,8 @@ advisory; enforcement lives in Section 13. Improve the common core here first, t
 
 | Tier | Meaning | Includes |
 | --- | --- | --- |
-| 0. Autonomous | Read-only, no side effects | Read source, configuration, documentation, synthetic fixtures and data schemas, but never real or project data (Section 6.2); `ls`, `find`, `rg`, `cat`, `head`, `tail` on those files; read-only Git and GitHub (Section 5.1); explain, review, plan |
-| 1. Approved scope | Allowed inside the scope the owner approved | Edit and create files in scope, after the steps in Section 4.1; temporary files in `tmp/` (Section 7.1); checks under Section 4.3 |
+| 0. Autonomous | Read-only, no side effects | Read source, configuration, documentation, synthetic fixtures and data schemas, but never real or project data (Section 6.2); `ls`, `find`, `rg`, `cat`, `head`, `tail` on those files; read-only Git and GitHub (Section 5.1); public documentation reading for references in read-only planning, proposals and reviews the owner asked for (Section 5.1, case b); explain, review, plan |
+| 1. Approved scope | Allowed inside the scope the owner approved | Edit and create files in scope, after the steps in Section 4.1; temporary files in `tmp/` (Section 7.1); checks under Section 4.3; public documentation reading for references in approved-scope work (Section 5.1, case a) |
 | 2. Per-operation approval | Explicit approval naming the operation, every time | Creating a GitHub issue (the only Git/GitHub write an agent may perform); the runs in Section 6.1; installs, dependency and lockfile changes (Section 4.2); deleting files; writes outside scope or outside the project root |
 | 3. Never | Never available to AI tools, even with approval; owner-only operations follow Sections 5.2 and 6.2 | All other Git and GitHub writes (Section 5.2), including staging, commits, pushes, branches, merges, releases and tags; force push; history rewrite; the Section 6.2 runs; exposing secrets; weakening security controls; changing live enforcement settings (Section 13) |
 
@@ -67,6 +67,7 @@ Issue creation does not authorize implementation, and implementation approval do
 - Do not add or install dependencies, or change lockfiles, without approval. State the need, alternatives, and whether it is runtime, development or experiment-only; prefer well-maintained packages with a compatible licence and flag unknown or unmaintained ones. The approval names the registries contacted, the downloads, any lifecycle scripts that run, and the lockfile changes it covers.
 - Use the owner's environment (default: Linux/WSL-native commands and paths). Windows and WSL paths, virtual environments and permissions are not interchangeable. Do not give PowerShell commands unless asked.
 - Code others run must not depend on one machine: use project-relative paths, environment-variable configuration and documented setup steps.
+- Base design decisions on published standards and official documentation, not on unsupported suggestions, and show the references in chat (Section 8.5).
 - Do not add artificial tests for trivial document changes. Python projects always apply the Python rules in Section 12.
 - Do not change datasets, data splits, evaluation boundaries, model configurations or production configurations without authorization. Preserve reproducibility and the integrity of existing tests.
 
@@ -85,7 +86,7 @@ After every change:
 Report only the applicable items, grouped and brief:
 
 1. Status, the GitHub issue addressed, the branch and `git status --short --branch` as observed.
-2. Files created, modified, deleted; what changed and why; deviations from approved scope.
+2. Files created, modified, deleted; what changed and why; deviations from approved scope; references used (Section 8.5).
 3. Checks the agent ran, with actual results; the owner batch (Section 4.3); pending Section 6.1 and 6.2 runs listed separately.
 4. Limitations and risks.
 5. Suggested staging commands (explicit paths), commit message and push command, as suggestions only.
@@ -98,7 +99,7 @@ The owner performs every Git state change and every GitHub write. The one except
 
 ### 5.1 Read-only (allowed without asking)
 
-`git status`, `git diff`, `git log`, `git show`, `git blame`, `git ls-files`, `git check-ignore`, `git remote -v`, `git rev-parse` (for example `git rev-parse --abbrev-ref HEAD` to read the branch name), and `gh` read commands (`gh pr view`, `gh pr list`, `gh pr checks`, `gh issue view`, `gh issue list`, `gh search issues`). Read-only lookups in the configured tracker are the only outbound network access that needs no approval, and they must not send repository contents. These commands are subject to Sections 6.2 and 7.2: check paths first, and never display the contents of real or project data files.
+`git status`, `git diff`, `git log`, `git show`, `git blame`, `git ls-files`, `git check-ignore`, `git remote -v`, `git rev-parse` (for example `git rev-parse --abbrev-ref HEAD` to read the branch name), and `gh` read commands (`gh pr view`, `gh pr list`, `gh pr checks`, `gh issue view`, `gh issue list`, `gh search issues`). Read-only lookups in the configured tracker need no approval and must not send repository contents. AI tools may also search for and read public documentation pages, without per-run approval, to find or verify references (Section 8.5) relevant to the current task, in either of two cases: (a) work inside an approved scope, or (b) read-only planning, a proposal or a review that the owner asked for. In any other task, documentation reading needs approval under Section 6.1. Nothing from the repository is sent: search terms are generic and contain no code, data, file contents or project details; no credentials, cookies or repository context attached by a tool are sent; and redirects are followed only to public documentation pages, under the same limits. If a tool cannot meet these limits, do not use it; stop and report (Section 3). This exception never covers downloads, installs, direct API requests, sign-in flows or any other network access. Tracker lookups and this documentation reading are the only outbound network access that needs no per-run approval. These commands are subject to Sections 6.2 and 7.2: check paths first, and never display the contents of real or project data files.
 
 ### 5.2 Owner-only operations (agents never run them)
 
@@ -173,9 +174,9 @@ AI tools may run the following only with explicit approval of the **specific run
 
 - Performance benchmarks and load tests that involve no model run.
 - Scripts that generate data files, load data into a database, change database schema or accounts, or regenerate saved evidence or artifacts, including throwaway containers and integration tests that need a loaded database.
-- Calls to paid or external services, including LLM APIs.
+- Calls to paid or external services, including LLM APIs, apart from the documentation search and reading in Section 5.1. Direct API requests, sign-in flows and file downloads always need approval.
 - Large downloads, large data processing, GPU/CUDA, cloud, deployment or other costly compute.
-- Any other agent-initiated outbound network access, such as package downloads, apart from the read-only lookups in Section 5.1.
+- Any other agent-initiated outbound network access, such as package downloads, apart from the read-only lookups and documentation reading in Section 5.1.
 
 Rules:
 
@@ -207,7 +208,7 @@ The **project root** is the folder that contains `.git` (for a Git worktree, its
 
 - **Stay inside the root.** AI tools create every project file and folder (including drafts, outputs, logs, copies and backups) inside the root only, never in `/tmp`, a scratch folder, a parent, sibling, home or system folder. Any write outside the root needs explicit approval naming the exact destination, so anything outside the root is known not to belong to the project. Tracked files use project-relative paths and no machine-specific paths. These rules govern the AI tools' own actions; caches and files that interpreters, package managers, libraries, runtimes, services or the operating system manage themselves are outside their placement and reporting rules.
 - **Temporary files go in `tmp/`.** When an AI tool needs a temporary file (for example synthetic test data or an intermediate output), it uses a `tmp/` folder at the root. Before first use, confirm that the root `.gitignore` excludes `/tmp/`; if it does not, get approval to add the entry (Section 4.1) before using `tmp/`. An approved task may create `tmp/` without naming it in scope; path checks and Section 6 still apply. Create only what the task needs, and no backup copies.
-- **Layout and names.** Follow the stack's standard layout. The root holds only essential files (`README.md`, `AGENTS.md`, `LICENSE`, dependency and tool configuration, `.gitignore`). Keep source, tests, docs, scripts, configuration, data (raw data read-only), notebooks, deployment files, `.github/` and Git-ignored generated output (`build/`, `outputs/`, `tmp/`) in separate folders. Names are lowercase and descriptive in the project's `-` or `_` style, with no spaces, special characters or names such as `final`, `new`, `copy` or `old`. Scratch, temporary, backup, editor and OS files are ignored in `.gitignore` and never committed.
+- **Layout and names.** Follow the stack's standard layout. The project's reference list is `docs/references.md` (Section 8.5). The root holds only essential files (`README.md`, `AGENTS.md`, `LICENSE`, dependency and tool configuration, `.gitignore`). Keep source, tests, docs, scripts, configuration, data (raw data read-only), notebooks, deployment files, `.github/` and Git-ignored generated output (`build/`, `outputs/`, `tmp/`) in separate folders. Names are lowercase and descriptive in the project's `-` or `_` style, with no spaces, special characters or names such as `final`, `new`, `copy` or `old`. Scratch, temporary, backup, editor and OS files are ignored in `.gitignore` and never committed.
 - **Before creating, writing, moving or deleting a project path**, state its project-relative path and confirm that it resolves inside the root (no `..`, no symbolic link leading outside, including existing link targets), is not a protected path (Section 11.2) and fits the layout. For a move, check both ends. For a separately approved write outside the root, verify the exact approved destination instead.
 - **Structure changes are scope decisions.** Except for `tmp/` above, a new top-level folder, move or rename must be named in the approved scope; never reorganize as a side effect. Create only what the scope needs, and keep the layout in Section 11.2 current.
 - Drafts that are not project files (an issue body, a review prompt, a commit message, a PR description) are given in chat, never saved to a file. Owner-managed tool configuration (Section 13) is changed only by the owner.
@@ -258,6 +259,13 @@ Scale these practices to project scope, maturity (Section 11.2) and deployment n
 - Never describe a system as reliable, scalable, secure, production-ready or enterprise-ready without evidence and its Section 8.1 status, and never present architectural intentions as verified achievements.
 - Summarize reliability and its verification, scalability and measurements, the security, operations, deployment and maintainability requirements met, limitations, and priority next steps, separating verified facts from assumptions, recommendations and untested claims.
 
+### 8.5 Standards and references
+
+- **Standards first.** Design decisions on security, data handling, architecture, performance, dependencies, testing approach and agent or model behavior follow published standards and official documentation, not an AI tool's own unsupported suggestion. Trivial changes, such as typo fixes and renames, need no reference.
+- **Accepted sources.** Official standards (for example NIST, OWASP, IETF RFCs, ISO), official language, framework and library documentation, and vendor security guidance. Blogs, forums and Q&A sites may support a point but never set the standard.
+- **References in chat.** When proposing or making such a decision, the AI tool shows each reference: title, publisher, version or date, link, the exact section used, and whether it states a requirement or a recommendation. A source the tool has not read in this task is marked as not verified. If no standard covers the decision, the tool says so and never presents a guess as a standard.
+- **Reference list.** Every reference used in merged code, a merged decision or a project document is recorded in `docs/references.md`, in the same PR as the change. Each entry gives the title, publisher, version or date, link, access date, purpose and where it is used in the project. A new version of a source gets a new entry; earlier entries are not rewritten. A project creates the file when it records its first reference. When a change will record references in its PR, its confirmed scope (Section 4.1) includes `docs/references.md`, and `docs/` if it is new. If that need arises after the scope is confirmed, the owner confirms the added path (Sections 4.1 and 7.1) before it is edited. Read-only planning, proposals and reviews record nothing.
+
 ## 9. Reviews
 
 - Record the commit SHA or local snapshot reviewed and any unavailable evidence. A review of committed state does not cover newer local changes. A review-only task modifies no files.
@@ -303,6 +311,7 @@ List every place where this project intentionally differs from Sections 1-10 and
 - Stack and entry points: `<<language and version, framework, database, package manager, entry command>>`
 - Repository layout (Section 7.1): `<<top-level folders and what belongs in each, for example src/, tests/, docs/, scripts/, config/, data/, outputs/, tmp/>>`
 - Authoritative docs: `<<README.md, docs/..., configuration files>>` (link; do not duplicate)
+- References file (Section 8.5): `docs/references.md`
 - Commands (Section 4.3): setup `<<...>>`; test `<<...>>`; integration test `<<...>>`; lint `<<...>>`; format check `<<...>>`; type check `<<...>>`; build `<<...>>`. Mark tools that are not configured.
 - Protected paths and data: `<<raw data, evidence folders, generated files, secrets>>`
 - Data provenance and licences: `<<source, version, licence, whether the data is committed>>`
@@ -360,6 +369,6 @@ This file guides behavior; it does not technically prevent actions. Hard limits 
 - **Repository files:** `CONTRIBUTING.md`, issue templates, a PR template with a checklist (issue linked, checks run, limitations stated), `CODEOWNERS`, `SECURITY.md`.
 - **Codex:** `forbidden` rules for Git/GitHub writes in `~/.codex/rules/default.rules` or the project `.codex/rules/`, with a conservative `approval_policy` and sandbox mode.
 - **Claude Code:** `permissions.deny` rules and a `PreToolUse` hook in `.claude/settings.json`.
-- **Verification of enforcement:** shell rules do not cover every path. Through each enabled path (shell, GitHub connector or app, IDE actions, subagents, notebooks, APIs, CI), the owner confirms that owner-only Git and GitHub writes are denied, that issue creation requires the Section 4.1 approval, that Section 6.2 runs are blocked, and that the agent has no push credentials. Record any path where a ban stays advisory; untested denials are candidate controls only.
+- **Verification of enforcement:** shell rules do not cover every path. Through each enabled path (shell, GitHub connector or app, IDE actions, subagents, notebooks, APIs, CI), the owner confirms that owner-only Git and GitHub writes are denied, that issue creation requires the Section 4.1 approval, that Section 6.2 runs are blocked, that documentation reading (Section 5.1) uses generic search terms, sends no repository content, credentials or tool-attached context, and reaches only public documentation pages, including after redirects, and that the agent has no push credentials. Record any path where a ban stays advisory; untested denials are candidate controls only.
 
 If an enforcement layer blocks an action, follow Section 3: stop and report. Only the owner changes or disables live settings and owner-managed tool configuration. Within approved scope, agents may edit repository files that define controls (for example CI workflows or templates), but never to weaken a protection, and never apply live changes or trigger workflows.
