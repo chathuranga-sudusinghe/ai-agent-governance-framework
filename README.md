@@ -20,8 +20,9 @@ verify the controls that enforce those boundaries in a particular project and to
    instruction budgets, control evidence, limitations and approved adaptations. Keep the
    adopted version pinned until another adoption decision is made.
 
-The v3.0.0 adoption workflow is under development. For a released adoption, use the
-instructions at the selected release tag.
+The [v3.0.0 changelog](CHANGELOG.md#v300-2026-11-29) describes the move to project-specific
+adoption. For each adoption, follow the instructions at the selected release tag and verify
+the commit it resolves to.
 
 Start a migration from v2.1.0 with the [clause crosswalk](docs/governance-core.md#v210-clause-crosswalk).
 The root [AGENTS.md](AGENTS.md) governs work in this repository. Generate each adopting

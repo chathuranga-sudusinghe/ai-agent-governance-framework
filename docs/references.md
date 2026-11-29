@@ -120,17 +120,26 @@ entries retain their recorded scope and access limits from earlier verification.
 
 The master repository applies the [adoption procedure](project-adoption.md) to its own
 operational governance. Issue [#15](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/issues/15)
-records the approved scope and decisions for the unreleased v3.0.0 candidate. The safeguard
+records the approved scope and decisions for the v3.0.0 framework documentation. The safeguard
 baseline is the v2.1.0 tag at `c2beff30a17f2c441513667851a9c26b1e39ffad`.
 The initial candidate was prepared on `feat/issue-15-governance-framework` from
-`cbb2777432917ced4c6803bdfec599e81b41034a`. The follow-up candidate is the seven-file
+`cbb2777432917ced4c6803bdfec599e81b41034a`. The follow-up candidate was the seven-file
 working tree on `feat/issue-15-complete-governance` based on
-`b7aa716c15cc74b1b53d7f3a4985924ccfb9837a`. v3.0.0 remains Unreleased.
+`b7aa716c15cc74b1b53d7f3a4985924ccfb9837a`. Issue
+[#19](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/issues/19) tracks
+release preparation from the integrated `dev` baseline.
+
+At the 2026-11-29 release preparation checkpoint, the Owner approved 2026-11-29 as the
+intended v3.0.0 release date, conditional on publication that day. Publication, the tag and
+the final release commit had yet to be verified at that checkpoint. After publication,
+record the actual publication date, the final release commit and the verified commit to
+which the published `v3.0.0` tag resolves.
 
 | Acceptance | State |
 | --- | --- |
 | Initial framework documentation | Targeted remediation was approved, and [PR #17](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/pull/17) records completed independent Claude review and Owner documentation acceptance of `723fe509360f757f5c5acdc98b85099fdc756b65` on 2026-11-29. The accepted tree matches the PR integration commit on `dev`, `b7aa716c15cc74b1b53d7f3a4985924ccfb9837a`. |
-| Follow-up documentation | Implementation scope approved on 2026-11-29. The Owner accepted the targeted independent review findings F1–F4 and F5 where supported and approved the specified remediation. Final documentation acceptance and the Owner-operated acceptance-scope amendment to Issue #15 are pending. |
+| Follow-up documentation | Implementation scope approved on 2026-11-29. The Owner accepted the targeted independent review findings F1–F4 and F5 where supported and approved the specified remediation. On 2026-11-29 the Owner retrospectively accepted the exact PR #18 documentation snapshot. The [integration record](#issue-15-integration-and-final-candidate) identifies the accepted commit, manifest and source. |
+| Release preparation | The Owner approved the four-file scope in the Issue #19 implementation instructions dated 2026-11-29 and confirmed that approval in “Issue #19 — Final Release Corrections” on the same date. Those corrections address the targeted review findings R1–R4. The final four-file release-preparation snapshot requires separate explicit Owner acceptance. |
 | Operational environment | Separate explicit Owner acceptance is pending. Fresh-session availability was observed on both Desktop surfaces within the limits recorded below. Outstanding verification remains required during applicable adoption and before relying on affected execution paths. A released tag and resolved commit are required for a released adoption pin. |
 
 The repository applies the **standard engineering** profile because it publishes reviewed
@@ -305,3 +314,45 @@ The preceding evidence-recording handoff reported 328 local links for its seven-
 snapshot. On 2026-11-29 the same read-only Markdown link and anchor check resolved
 **328 local links** in the corrected seven-file working tree. The earlier counts remain
 with their original checkpoints.
+
+### Issue #15 integration and final candidate
+
+Read-only GitHub records verified on 2026-11-29 show both pull requests merged into `dev`.
+Local `git diff --no-ext-diff --no-textconv --exit-code` comparisons between each PR head
+and its integration commit returned exit code 0.
+
+| Pull request | PR head | Integration commit on `dev` | Documentation evidence |
+| --- | --- | --- | --- |
+| [#17](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/pull/17) | `723fe509360f757f5c5acdc98b85099fdc756b65` | `b7aa716c15cc74b1b53d7f3a4985924ccfb9837a` | Records independent Claude review and explicit Owner documentation acceptance of the initial snapshot. |
+| [#18](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/pull/18) | `d52d617ed15d77749194c9f15ceef9ecc9469c33` | `10161673c32360e769df52c29e8b39aa6ae289f9` | Records completion of independent review corrections, 219 clause anchors, 328 local links, the seven-file scope, matching manifest hashes, and passing whitespace and documentation consistency checks. The F-A–F-D dispositions and evidence limits are recorded above. |
+
+The Owner's “Issue #19 — Final Release Corrections” record states that PR #18 contained
+a closing keyword for Issue #15 and that the issue closed immediately after the merge on
+2026-11-29. The tracker confirms that Issue #15 closed on that date and that its body
+retains the earlier environment-specific criteria. The proposed acceptance-scope amendment
+had yet to be applied when the issue closed.
+
+At the earlier review checkpoint, a separate explicit Owner acceptance statement for the
+exact PR #18 snapshot was unavailable in the tracker records inspected. On 2026-11-29,
+in “Issue #19 — Final Release Corrections,” the Owner explicitly accepted the final
+Issue #15 documentation snapshot at `d52d617ed15d77749194c9f15ceef9ecc9469c33`,
+identified by the previously verified [seven-file SHA-256 manifest](#final-issue-15-candidate-manifest).
+This retrospective approval covers documentation only. Operational acceptance requires a
+separate Owner decision, and outstanding operational verification remains mandatory during
+applicable adoption and before relying on an affected execution path.
+
+#### Final Issue #15 candidate manifest
+
+The seven values were recomputed from the clean integrated `dev` baseline
+`10161673c32360e769df52c29e8b39aa6ae289f9` on 2026-11-29 using `sha256sum`. All values
+matched the final Issue #15 corrections handoff. This is the Issue #19 input baseline.
+
+| Path | SHA-256 |
+| --- | --- |
+| `AGENTS.md` | `5d6678944f2faa2ba9812c62dd2abbb003ebd1de481b052579fbd2258f60f172` |
+| `CHANGELOG.md` | `587b7e74bf4c7ca72e6c9274a96da45c7a7e62813360b4e9f20769ff52f2d436` |
+| `README.md` | `e526a03ba866d59e582aec380dc7f6b082419ec9519da46f512083a946eb76d1` |
+| `docs/ai-tool-governance.md` | `2b29d4bebb5a2859fe0674ef0e28be9c5e9d16241dbb26e71a6e61950ec1b8a5` |
+| `docs/governance-core.md` | `91bb2e4ad8335bc5faf391b0e7d3d886e2fd789d21807cb537e3b4b1fc9aaead` |
+| `docs/project-adoption.md` | `1d302cd079d2c4bb20d466c5a96e43f00dcc00bfe3a4295f55c4842d61a1a415` |
+| `docs/references.md` | `26629fde0126323d793597b9de004b00121a4a598c8a1e31ce3c6df5afb401bd` |

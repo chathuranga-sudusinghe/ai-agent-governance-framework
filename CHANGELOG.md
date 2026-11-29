@@ -4,7 +4,9 @@ Versions follow [Semantic Versioning](https://semver.org/). Each release is tagg
 
 ## Unreleased
 
-Target release **v3.0.0**.
+Changes after v3.0.0 will be recorded here.
+
+## v3.0.0 (2026-11-29)
 
 ### Breaking changes and migration
 
