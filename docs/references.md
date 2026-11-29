@@ -441,3 +441,49 @@ for path in AGENTS.md CHANGELOG.md docs/ai-tool-governance.md docs/governance-co
   printf '%s  %s\n' "${digest%% *}" "$path"
 done
 ```
+
+#### Issue #23 acceptance and integration checkpoint (2026-11-29)
+
+The pending statements above describe the earlier review checkpoints. The independent
+targeted verification of the remediated candidate completed with a **ready for Owner
+acceptance** decision. [PR #24](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/pull/24)
+records the completed verification, candidate security preflight and explicit Owner
+acceptance of the implementation. The acceptance covers the implementation snapshot.
+Final release authorization remains pending.
+
+| Finding | Verified disposition |
+| --- | --- |
+| F1 — Commit-message closure | §5.4 uses GitHub's documented default-branch trigger. The incoming-commit and premature-closure checks remain in force. |
+| F2 — Crosswalk line 98 | The adaptation records the project-specific naming and shared-role option. All 219 crosswalk anchors were preserved. |
+| F3 — Evidence reproducibility | The previous sections record the original review snapshot, dispositions, synthetic scenarios and the procedure for reproducing committed-file hashes. |
+
+The historical hash reconciliation compared the original pre-remediation SHA-256 values
+recorded in the Issue #23 implementation handoff with freshly computed values for
+`AGENTS.md`, `CHANGELOG.md`, `docs/ai-tool-governance.md` and `docs/project-adoption.md`.
+All four matched exactly. The comparison establishes byte equality for those four files.
+It uses the historical handoff as evidence for the original values. PR #24 records this
+as Codex verification, separate from the independent targeted review.
+
+The accepted implementation commit was `63e921024b68823e3edbff95ffa3d42b633abe07`.
+PR #24 merged into `dev` at `1da8fcf0abaf603378ecd63f488be91aafa5e437`. Both commits
+resolve to the Git tree `6ba2b5d146d1030f2415377c64676c6915fff840`.
+
+The read-only release preflight compared `main` at
+`e7abff257dfbf0f0fde49d9b3e9964ef82454f77` with that integrated `dev` commit before
+release preparation. The complete six-file diff matched the accepted candidate, with
+SHA-256 `56aebab2e8ae7c297e1efbf4a5323e0bca1e5082d7a7a3a41da7c3627a5e19da`.
+All six accepted file hashes, 219 crosswalk anchors and 341 local links and fragments
+matched or passed their respective checks. Whitespace and release-history checks passed.
+The preflight found no closing keyword for Issue #23 in the incoming commit messages.
+It reused the existing 13 passing synthetic scenarios and security preflight evidence.
+Live issue closure and operational enforcement remain unverified.
+
+The Owner approved 2026-11-29 as the intended v3.0.1 release date, conditional on
+publication on that date. Pending gates are review of the release-preparation change,
+verification of the updated `dev` snapshot and release PR, confirmation that the remote
+tag is unused, and explicit Owner release authorization. If the publication date changes,
+update the changelog through the release-preparation workflow and verify the new snapshot
+before tagging. After authorization, merge the release PR into `main`, tag and verify the
+exact release commit, and publish the release notes. Use `Refs #23` for release work. Keep
+the issue open until the Owner verifies publication and all acceptance criteria, then
+close it manually. Sync `main` back into `dev` through the reviewed PR process.
