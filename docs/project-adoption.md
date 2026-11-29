@@ -18,7 +18,10 @@ released adoption pin. The framework repository keeps its own
    adopted pin, if any. Use the matching [changelog](../CHANGELOG.md) and release contents.
 2. Record the project's purpose, architecture, stack, lifecycle, repositories, existing governance
    and controls, data classifications, protected paths, release model, and security and operating
-   risks. Identify applicable organizational, privacy, licensing, ethics, and review requirements.
+   risks. Record the default, integration and stable release branch roles, including any shared
+   branch, and the issue completion criteria and closure authority in the project profile under
+   [core §11.2](governance-core.md#112-profile). Identify applicable organizational, privacy,
+   licensing, ethics, and review requirements.
    Use permitted documentation and schemas. Protected data and live settings remain outside agent access.
 3. Inventory each active or proposed AI tool, its installed or reported version, OS, surface
    (CLI, desktop, IDE, hosted, automation), start directory, trust and managed settings, and
@@ -86,6 +89,12 @@ conflicts to the Owner while preserving all mandatory safeguards.
   Verify protections across all enabled paths using [tool governance](ai-tool-governance.md#verify-before-use).
   Use an authorized isolated environment and purpose-built synthetic evidence for negative tests.
   The Owner performs restricted or live-control operations.
+- Verify the actual default branch and applicability of automatic closure under
+  [core §5.4](governance-core.md#54-commits-and-pull-requests). Check that intermediate merges
+  leave issues open and any approved automatic trigger coincides with completion. Cover the
+  project's integration and release milestones, hotfixes, and epic tasks where applicable.
+  Record settings and evidence gaps. Use Owner-operated manual closure where the trigger is
+  unsuitable or unverified.
 - Mark every path as verified for its stated scope, pending required evidence, unavailable
   or excluded with a reason. If an agent issue-write path is proposed, verify the create
   and update cases separately against [core §5.7](governance-core.md#57-approved-github-issue-operations).

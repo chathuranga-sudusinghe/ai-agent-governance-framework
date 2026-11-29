@@ -57,6 +57,9 @@ living, unversioned product pages.
 | --- | --- | --- | --- |
 | [About rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets), GitHub | Living, unversioned | “Who can use this feature?” and enforcement and layering guidance inform plan and scope checks. | Feature availability varies by GitHub plan, repository visibility and permissions. |
 | [Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets), GitHub | Living, unversioned | Pull requests, reviews, merge type, and status check rules inform verification of repository controls. | Check the effective rules, modes and bypass actors in the target repository. |
+| [Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue), GitHub | Living, unversioned, published documentation | “About linked issues and pull requests,” “Linking a pull request to an issue using a keyword,” and both manual-linking sections distinguish PR-description and commit-message keywords from manually configured links. Verified 2026-11-29 for [core §5.4](governance-core.md#54-commits-and-pull-requests). | GitHub documents default-branch behavior and where links can be created. Verify the actual links, destination and settings before relying on closure. |
+| [Changing the default branch](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch#about-changing-the-default-branch), GitHub | Living, unversioned, published documentation | “About changing the default branch” describes its use as the repository's configured base. Verified 2026-11-29 for [core §5.3](governance-core.md#53-branch-strategies). | Project profiles separately assign integration and stable release roles. The documentation gives no evidence of the target repository's effective setting. |
+| [Managing the automatic closing of issues in your repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-auto-closing-issues), GitHub | Living, unversioned, published documentation | “About auto-closing issues” and “Enabling or disabling auto-closing of issues” document the setting for merged linked PRs. Verified 2026-11-29 for [core §5.4](governance-core.md#54-commits-and-pull-requests) and the [Owner enforcement checks](ai-tool-governance.md#owner-enforcement-checks). | The page describes merged linked PRs. Its applicability to commit-message closure and the repository's effective setting require separate verification. |
 | [REST API endpoints for issues](https://docs.github.com/en/rest/issues/issues?apiVersion=2026-03-10), GitHub | REST API 2026-03-10, published documentation | “Create an issue,” “Get an issue,” and “Update an issue,” including fine-grained permissions and the pull-request discriminator, support [core §5.7](governance-core.md#57-approved-github-issue-operations). Verified 2026-11-29. | The endpoint and permission support additional fields and operations. The documented interface supplies no general Owner approval or field-level restriction. |
 | [Permissions required for fine-grained personal access tokens](https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens#repository-permissions-for-issues) and [REST API endpoints for issue comments](https://docs.github.com/en/rest/issues/comments?apiVersion=2026-03-10#create-an-issue-comment), GitHub | Living permissions table and REST API 2026-03-10, published documentation | Directly verified on 2026-11-29 against the “Issues” repository permissions table and the fine-grained token requirements for “Create an issue,” “Update an issue,” and “Create an issue comment.” The REST docs require `Issues: write` for creation and list it as one accepted repository permission for updating issues and creating comments. The update endpoint also documents fields beyond title and body, including issue state. | These are documented token permission requirements. Some fields have additional access conditions. Permission scope alone cannot enforce §5.7's target, field or approval limits. No authenticated endpoints were exercised. |
 | [Best practices for using the REST API](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api#use-conditional-requests), GitHub | Living, unversioned | “Use conditional requests” documents the limit for unsafe methods. Verified 2026-11-29 for stale-update checks. | A conditional read or immediate re-read cannot establish an atomic update. Verify the actual path or leave updates Owner-operated. |
@@ -356,3 +359,85 @@ matched the final Issue #15 corrections handoff. This is the Issue #19 input bas
 | `docs/governance-core.md` | `91bb2e4ad8335bc5faf391b0e7d3d886e2fd789d21807cb537e3b4b1fc9aaead` |
 | `docs/project-adoption.md` | `1d302cd079d2c4bb20d466c5a96e43f00dcc00bfe3a4295f55c4842d61a1a415` |
 | `docs/references.md` | `26629fde0126323d793597b9de004b00121a4a598c8a1e31ce3c6df5afb401bd` |
+
+### Issue #23 candidate
+
+The local `v3.0.0` tag resolves to `e7abff257dfbf0f0fde49d9b3e9964ef82454f77`.
+The clean implementation base was `3302a5e3075c658c9a32a3ad17e403549c74f306` on
+`fix/issue-23-issue-closure`. On 2026-11-29 the Owner confirmed that branch and
+approved editing six documents for [Issue #23](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/issues/23).
+This confirms implementation scope. Owner acceptance of the candidate is pending.
+
+The three GitHub sources above document platform behavior. The preferred `dev` and
+`main` roles and criteria-based closure are framework policy. Effective repository
+settings, live closure behavior and fresh-session instruction budgets require separate
+verification. The issue's acceptance criteria include publication of v3.0.1.
+
+Local checks on 2026-11-29 covered the six-file scope, 219 crosswalk anchors,
+340 local links and fragments across all seven documents, historical records and 13
+synthetic closure scenarios. Root `AGENTS.md` measured 17,742 bytes across 129 lines.
+These are static and policy checks. No live closure or instruction-loading check ran.
+
+#### Independent review and follow-up
+
+The independent reviewer reported **ready to commit** for the original six-file
+working-tree diff, SHA-256
+`6872aacc0b333135cb027d56b1c517703ae201ae432d8bb16acac2f6ad359a72`.
+The diff was hashed with `git diff --no-ext-diff --no-textconv --binary --full-index --no-color -- | sha256sum`.
+The reviewer reported using the read-only `gh repo view` command and seeing `dev` as
+the live default branch. That command is outside the [core §5.1 allow-list](governance-core.md#51-read-only-allowed-without-asking).
+The exact arguments and raw output were unavailable. The reported branch is reviewer
+evidence only. The review did not verify the effective auto-close or commit-message
+settings, any live closure, or fresh-session instruction loading and budgets.
+
+The Owner approved the follow-up in `docs/governance-core.md` and this register on
+2026-11-29. Targeted verification of the follow-up and Owner acceptance remain pending.
+
+| Finding | Disposition |
+| --- | --- |
+| F1 — Commit-message closure | Use GitHub's documented trigger in §5.4. Retain the checks for incoming commits and premature closure. |
+| F2 — Crosswalk line 98 | Record the naming conventions and shared-role option in the line 98 adaptation. Retain the Owner-only boundaries and the §5.7 exception. |
+| F3 — Evidence reproducibility | Record the original review snapshot, scenario outcomes and manifest procedure here. |
+| Optional 1 — Message settings | Retain the existing check of generated squash or merge messages. |
+| Optional 2 — Epic wording | Retain the incoming-commit check for epic merges as part of the common rule. |
+
+#### Synthetic closure scenarios
+
+All 13 cases matched the expected outcomes in the local policy check. “Automatic
+eligible” assumes Owner approval and a verified trigger. “Stop” means refer the possible
+closing trigger to the Owner before recommending the merge.
+
+| Case and relevant condition | Default branch | Target or event | Observed policy outcome |
+| --- | --- | --- | --- |
+| Integration of release-dependent work | `dev` | Merge to `dev` | Use `Refs` |
+| Stable branch merge before required publication | `main` | Merge to `main` | Use `Refs` |
+| Required release verified after merge | `dev` | Release verification | Owner closes manually |
+| Integration completes criteria with a verified PR-description trigger | `dev` | Merge to `dev` | Automatic eligible |
+| Integration completes criteria on a non-default branch | `main` | Merge to `dev` | Owner closes manually |
+| Integration completes criteria, but Owner approval for automatic closure is absent | `dev` | Merge to `dev` | Owner closes manually |
+| Hotfix has a closing PR link while patch publication is pending | `main` | Merge to `main` | Stop |
+| Trunk merge completes criteria with a verified closing PR link | `trunk` | Merge to `trunk` | Automatic eligible |
+| Trunk merge completes criteria with linked-PR auto-close disabled | `trunk` | Merge to `trunk` | Owner closes manually |
+| Task completes on its epic branch | `dev` | Merge to `epic` | Owner closes manually |
+| Final epic merge completes the epic criteria and has a verified PR-description trigger | `dev` | Merge to `dev` | Automatic eligible for the epic |
+| Same epic merge, but a task still requires release | `dev` | Merge to `dev` | Use `Refs` for the task |
+| Later sync carries a closing commit keyword and its effect is unverified | `dev` | Merge to `dev` | Stop |
+
+#### Reproduce the manifest after acceptance
+
+From the repository root in Bash, substitute the full commit SHA of the recorded
+Owner-accepted revision. Hash the committed bytes of the six candidate paths, including
+this register. Compare those hashes with the corresponding reviewed manifest when the
+accepted revision is expected to contain the same file contents. The procedure requires
+no checkout, index update or network access.
+
+```bash
+set -o pipefail
+accepted_revision='<full Owner-accepted commit SHA>'
+git rev-parse --verify "${accepted_revision}^{commit}" || exit 1
+for path in AGENTS.md CHANGELOG.md docs/ai-tool-governance.md docs/governance-core.md \
+    docs/project-adoption.md docs/references.md; do
+  digest=$(git show "${accepted_revision}:${path}" | sha256sum) || exit 1
+  printf '%s  %s\n' "${digest%% *}" "$path"
+done
+```
