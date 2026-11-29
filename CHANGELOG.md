@@ -33,6 +33,10 @@ Target release **v3.0.0**.
   tuning and evaluation remain Owner-only.
 - Document Claude Code discovery by mode, version, scope and execution surface, including
   additional directories and separately authorized delegation.
+- Allow issue creation and title/body updates through verified paths after exact, single-attempt
+  Owner approval. Require stale-content checks and readback, and reserve all Git state changes
+  and other GitHub writes for the Owner.
+- Document Owner-operated instruction-loading and enforcement checks for enabled paths.
 - Use OWASP's 2026 LLM risk guidance and record IEEE source access limits.
 
 ### Added

@@ -21,8 +21,8 @@ Consult core [§1](docs/governance-core.md#1-authority-and-principles) when auth
 | --- | --- |
 | 0 | Read-only inspection of source, documentation, permitted configuration, schemas and synthetic fixtures, read-only Git, and scoped tracker lookups. Public source reading is permitted under the conditions below. |
 | 1 | Edit or create files only within confirmed scope after the workflow below. Run routine checks only on permitted inputs with permitted side effects. |
-| 2 | Obtain explicit approval naming the specific operation or bounded batch in this turn or a clearly referenced earlier turn. Applies to creating a GitHub issue, installs, dependency or lockfile changes, file deletion, writes outside the approved scope or root, gated execution, and other outbound access. Approval for an attempt, scope, or run does not transfer to a retry or a different operation. |
-| 3 | Owner-only Git and GitHub writes, including staging, commits, pushes, branch or history changes, releases, tags, and workflow triggers. The one agent exception is separately approved issue creation under the workflow below. Agents never access prohibited data or models, expose secrets, weaken protections, or change live controls. These rules apply through shell, scripts, hooks, CI, APIs, connectors, and every other path. |
+| 2 | Obtain explicit approval naming the specific operation or bounded batch in this turn or a clearly referenced earlier turn. Applies to GitHub issue creation and title/body updates, installs, dependency or lockfile changes, file deletion, writes outside the approved scope or root, gated execution, and other outbound access. Approval for an attempt, scope, or run does not transfer to a retry or a different operation. Issue writes require individual approval under the rules below. |
+| 3 | Owner-only Git state changes and GitHub writes other than the narrow Tier 2 issue operations. Includes staging, commits, pushes, branch or history changes, issue state and metadata changes, releases, tags, and workflow triggers. Agents never access prohibited data or models, expose secrets, weaken protections, or change live controls. These rules apply through shell, scripts, hooks, CI, APIs, connectors, and every other path. |
 
 Code-writing approval covers the routine checks permitted within the approved scope.
 Other execution needs its own authorization. Review approval does not authorize edits, and
@@ -34,7 +34,7 @@ Public documentation lookup without per-run approval is limited to approved work
 Owner-requested read-only planning, proposals, or review. Use generic search terms and public
 documentation destinations, including redirects. Send no repository content, credentials,
 cookies, or attached project context. Tracker lookups must send no repository contents.
-Direct API requests outside the tracker exception, sign-in flows, downloads, paid or external
+Direct API requests outside the tracker and approved issue-write procedures, sign-in flows, downloads, paid or external
 service calls, benchmarks, database loads or schema changes, evidence regeneration, cloud,
 GPU, costly runs, and other outbound access require separate approval. Consult core
 [§5.1](docs/governance-core.md#51-read-only-allowed-without-asking) and
@@ -53,17 +53,30 @@ aliases or indirect invocations. `git -c`, `git -C`, `--git-dir`, `--work-tree`,
 configuration writes and hook or verification overrides are Owner-only even with a read-only
 subcommand. This includes `--no-verify` and `--no-gpg-sign`.
 
-All Git state changes stay Owner-only. The single GitHub write exception is issue creation
-after the explicit per-operation approval below. Consult core [§5](docs/governance-core.md#5-git-and-github)
-before preparing branch, staging, commit, PR, release or recovery commands. If a restricted
+All local and remote Git state changes stay Owner-only. Prepare exact branch, staging,
+commit and push commands, commit messages, PR descriptions and merge instructions for
+Owner execution when applicable. Consult core [§5](docs/governance-core.md#5-git-and-github)
+before preparing them or release or recovery commands. If a restricted
 operation runs by mistake, stop, report the exact redacted command and observed state, and
 leave recovery to the Owner. Do not use another Git operation to fix it.
+
+Agents must never create, edit or delete GitHub comments on issues, pull requests,
+commits or discussions, through any execution path.
+
+Before an issue write, read core [§5.7](docs/governance-core.md#57-approved-github-issue-operations).
+Use only a verified path that enforces the narrow operation and its approval. Verify the
+repository, target type and, for updates, issue number. Obtain explicit approval of the
+exact title/body and operation for one attempt. Re-read updates immediately before writing
+and require a verified control against concurrent changes. Stop on stale content and preserve
+all unrelated content and metadata. Send only approved fields. Read back and report the result
+with the issue number and URL. Stop on a mismatch, uncertainty, unverified controls or
+failure. Any retry requires fresh approval.
 
 ## Workflow and paths
 
 1. Inspect the current branch, `git status --short --branch`, the relevant documentation and files, and unrelated changes. Preserve all unrelated and untracked work.
 2. Look for a matching issue with read-only tracker access. Cite its actual number. If access is unavailable or there is no tracker, request a verifiable issue record or an approved documented alternative and wait.
-3. If no issue fits, propose the purpose, exact scope, expected files, acceptance criteria, exclusions, dependencies and checks. Obtain separate explicit approval before creating one issue, then report its actual number and URL.
+3. If no issue fits, briefly propose the title, purpose, exact scope, expected files, acceptance criteria, exclusions, dependencies and checks. Present the exact title and body when requesting separate approval under §5.7.
 4. Give the Owner the exact branch commands or reuse a suitable issue branch. Wait for confirmation that the branch is ready. Confirm the exact implementation scope before changing files.
 5. Before writing, state the relative paths and verify both ends of a move, root containment,
    symlink targets, layout, protection and scope. Keep changes minimal and preserve existing behavior.
@@ -104,7 +117,7 @@ Read §7 before any permitted operation involving data or protected paths. Consu
 - Before generating or materially updating governance, read the [adoption procedure](docs/project-adoption.md). Before proposing settings, enabling a new execution path, or interpreting enforcement evidence, read the [tool guidance](docs/ai-tool-governance.md) and core [§13](docs/governance-core.md#13-enforcement-layers). Verify installed versions, supported settings, project applicability, discovery and effective instruction budgets. Keep applicable mandatory safeguards available in operational instructions and record limits.
 - Distinguish proposed, implemented, locally or CI validated, measured, deployed, and production-validated. Date and identify the snapshot, command and observed result. Report skipped, unavailable, and pending checks with reasons. Never infer enforcement, approval, or compliance from a policy, configuration example, green check, or untested assumption.
 - Run eligible checks in the configured order. Read core [§4.4](docs/governance-core.md#44-handoff-after-meaningful-work) before the engineering handoff. Give one ordered Owner rerun batch with purpose, working directory, expected result, outputs, data, models, services and stop condition. List gated and Owner-only runs separately. Report the issue, branch, working tree, paths, results, limitations and the next action. Read core [§2](docs/governance-core.md#2-roles-and-ai-tools) and [§9](docs/governance-core.md#9-reviews) before conducting a review, handing work to an independent reviewer, or assessing review findings.
-- Before drafting or revising conversational replies, project documents, code documentation, reports, commit messages, issues, PRs, or other project artifacts governed by core [§10](docs/governance-core.md#10-writing-and-communication), consult that section for writing, attribution, and disclosure requirements. Use neutral professional English. Defined governance roles such as Owner may be used where they clarify responsibilities or decisions in governance documents, operational instructions, and adoption records. Omit AI attribution unless explicitly authorized or externally required. Keep full patches, files and issue bodies out of chat unless requested. End conversational replies with a brief Sinhala explanation.
+- Before drafting or revising conversational replies, project documents, code documentation, reports, commit messages, issues, PRs, or other project artifacts governed by core [§10](docs/governance-core.md#10-writing-and-communication), consult that section for writing, attribution, and disclosure requirements. Use neutral professional English. Defined governance roles such as Owner may be used where they clarify responsibilities or decisions in governance documents, operational instructions, and adoption records. Omit AI attribution unless explicitly authorized or externally required. Keep full patches, files and issue bodies out of chat unless requested. Show exact proposed issue content when seeking approval under §5.7. End conversational replies with a brief Sinhala explanation.
 
 ## Repository profile
 

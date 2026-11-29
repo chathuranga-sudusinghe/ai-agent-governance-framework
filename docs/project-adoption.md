@@ -75,8 +75,10 @@ conflicts to the Owner while preserving all mandatory safeguards.
 - For each supported tool, surface and representative starting directory, check the effective
   instruction chain and its size against the configured byte, file and context limits that
   apply. Verify order, overrides, imports, truncation and availability of applicable safeguards
-  in a fresh session. Confirm deterministic discovery where diagnostics expose it and use
-  harmless rule-specific prompts as a secondary check. Record versions, directories and output.
+  in a fresh session using the [Owner checks](ai-tool-governance.md#owner-instruction-checks).
+  Record the snapshot, version, launch path, starting directory, controlling settings,
+  diagnostic output, coverage of mandatory clauses and residual uncertainty. Use harmless
+  rule-specific prompts as secondary checks.
   Before any separately authorized delegation, verify the applicable mandatory safeguards
   in each receiving agent's actual instruction chain and verify its permission boundaries.
 - Check the clause map, applicability reasons, reference freshness, relative links, settings
@@ -84,6 +86,10 @@ conflicts to the Owner while preserving all mandatory safeguards.
   Verify protections across all enabled paths using [tool governance](ai-tool-governance.md#verify-before-use).
   Use an authorized isolated environment and purpose-built synthetic evidence for negative tests.
   The Owner performs restricted or live-control operations.
+- Mark every path as verified for its stated scope, pending required evidence, unavailable
+  or excluded with a reason. If an agent issue-write path is proposed, verify the create
+  and update cases separately against [core §5.7](governance-core.md#57-approved-github-issue-operations).
+  Keep issue writes Owner-operated wherever the narrow controls are unverified.
 - Mark each check passed, failed, skipped, not run or pending with its observed evidence or
   reason. Resolve missing mandatory instructions and unverified required controls by correcting
   or restricting the affected path, or by using an approved verified isolated path. Confirm
