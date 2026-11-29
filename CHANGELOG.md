@@ -2,6 +2,55 @@
 
 Versions follow [Semantic Versioning](https://semver.org/). Each release is tagged on `main`.
 
+## Unreleased
+
+Changes after v3.0.0 will be recorded here.
+
+## v3.0.0 (2026-11-29)
+
+### Breaking changes and migration
+
+- Replace the copy-the-template workflow with [project-specific adoption](docs/project-adoption.md).
+  Pin an approved release tag and commit, assess applicability, and use the v2.1.0 clause
+  crosswalk to carry forward mandatory safeguards and stricter project rules. Generate and
+  independently review the applicable operational instructions, verify instruction discovery,
+  budgets and controls on enabled paths, obtain explicit Owner acceptance, and record the
+  references, adaptations, evidence and prior pin for rollback. Existing pins stay in effect
+  until the adopting project approves and verifies its migration.
+
+### Changed
+
+- Give this repository its own compact operational `AGENTS.md` and move reusable policy,
+  adoption procedures, tool guidance and sources into dedicated documents.
+- Distinguish safeguards stated in operational instructions from procedures that require
+  consultation. Make Git, model execution, approval and evidence limits explicit.
+- Extend authoritative source verification to material decisions throughout the engineering
+  lifecycle, including testing, deployment, operations, maintenance and upgrades. Allow reuse
+  of traceable verification while currency and applicability remain established.
+- Require independent reviewers to verify the decisive source sections and their applicability
+  to the reviewed snapshot for material technical conclusions. Mark gaps as unverified.
+- Allow defined roles such as Owner in governance documents, operational instructions and
+  adoption records to identify authority, responsibilities and decisions.
+- Limit permitted toy-model checks to interfaces or output shapes. Model training, fitting,
+  tuning and evaluation remain Owner-only.
+- Document Claude Code discovery by mode, version, scope and execution surface, including
+  additional directories and separately authorized delegation.
+- Allow issue creation and title/body updates through verified paths after exact, single-attempt
+  Owner approval. Require stale-content checks and readback, and reserve all Git state changes
+  and other GitHub writes for the Owner.
+- Document Owner-operated instruction-loading and enforcement checks for enabled paths.
+- Use OWASP's 2026 LLM risk guidance and record IEEE source access limits.
+
+### Added
+
+- Record G01–G06, including current-source verification, instruction loading and context budgets,
+  risk-based controls, and evidence for adoption and enforcement.
+- Define cumulative [project-type requirements](docs/governance-core.md#12-project-type-rules)
+  for applicable engineering domains, project contexts and technology stacks.
+- Apply adoption recording to the framework repository's own operational governance.
+  Record tool versions by environment and distinguish documentation acceptance from operational
+  acceptance and its outstanding instruction-loading and enforcement checks.
+
 ## v2.1.0 (2026-11-26)
 
 Design decisions now rest on published standards, and each project keeps a list of the sources it relies on. Section numbers are unchanged, so projects on v2.0.0 can update the shared sections without replacing the whole file.
