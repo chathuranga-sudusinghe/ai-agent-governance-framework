@@ -10,12 +10,15 @@ are maintained separately. See [AI tool governance](ai-tool-governance.md).
 
 | Decision | Requirement |
 | --- | --- |
-| G01 — Authorization | Preserve default-deny, the four permission tiers, the issue–branch–scope workflow, per-operation approvals and Owner-only operations. Keep applicable gates, prohibitions, stop conditions and evidence duties in operational instructions. |
+| G01 — Authorization | Preserve default-deny, the four permission tiers, the issue–branch–scope workflow, per-operation approvals and all Owner-only operations. The only agent GitHub writes are issue creation and title/body updates under §5.7. All Git state changes and other GitHub writes are Owner-only. Keep applicable gates, prohibitions, stop conditions and evidence duties in operational instructions. |
 | G02 — Explicit versioned adoption | Generate project governance from an Owner-approved tag and commit. Review, approve, verify and record every adoption or material update in that project. |
 | G03 — Risk-based configuration | Keep global user settings minimal and apply project-scoped controls suited to the risk. Mandatory safeguards apply to every profile. |
 | G04 — Enforcement evidence | Record policy, expected agent behavior, configured controls and observed enforcement separately for each applicable path. The Owner manages live settings, activation, backup and rollback. |
 | G05 — Comprehensive Master Framework and Compact Operational Instructions | The master framework may expand as necessary. Operational AGENTS.md files must remain appropriate for the effective instruction-loading budgets of the applicable AI tools, without weakening mandatory safeguards. |
 | G06 — Mandatory Current-Source Verification | Every project adoption and material governance update must verify current authoritative documentation, installed tool versions, supported configurations and project-specific applicability. Maintain traceable references and verification evidence. |
+
+G01 incorporates the Owner-approved successor to the original issue-creation-only
+decision. See the [approval and tracker record](references.md#g01-successor-decision).
 
 Sections 1–10 and 13 define the common baseline. Section 11 records project choices and
 approved adaptations. Section 12 adds requirements when a project type applies. Each
@@ -47,8 +50,8 @@ crosswalk](#v210-clause-crosswalk) records where the baseline was carried forwar
 | --- | --- | --- |
 | 0. Autonomous | Read-only, no side effects | Read source, configuration, documentation, synthetic fixtures and data schemas, but never real or project data (Section 6.2); `ls`, `find`, `rg`, `cat`, `head`, `tail` on those files; read-only Git and GitHub (Section 5.1); public documentation reading for references in read-only planning, proposals and reviews the owner asked for (Section 5.1, case b); explain, review, plan <a name="v21-l34"></a> |
 | 1. Approved scope | Allowed inside the scope the owner approved | Edit and create files in scope, after the steps in Section 4.1; temporary files in `tmp/` (Section 7.1); checks under Section 4.3; public documentation reading for references in approved-scope work (Section 5.1, case a) <a name="v21-l35"></a> |
-| 2. Per-operation approval | Explicit approval naming the operation, every time | Creating a GitHub issue (the only Git/GitHub write an agent may perform); the runs in Section 6.1; installs, dependency and lockfile changes (Section 4.2); deleting files; writes outside scope or outside the project root <a name="v21-l36"></a> |
-| 3. Never | Never available to AI tools, even with approval; owner-only operations follow Sections 5.2 and 6.2 | All other Git and GitHub writes (Section 5.2), including staging, commits, pushes, branches, merges, releases and tags; force push; history rewrite; the Section 6.2 runs; exposing secrets; weakening security controls; changing live enforcement settings (Section 13) <a name="v21-l37"></a> |
+| 2. Per-operation approval | Explicit approval naming the operation, every time | GitHub issue creation and title/body updates under Section 5.7; the runs in Section 6.1; installs, dependency and lockfile changes (Section 4.2); deleting files; writes outside scope or outside the project root <a name="v21-l36"></a> |
+| 3. Never | Never available to AI tools, even with approval; owner-only operations follow Sections 5.2 and 6.2 | All local and remote Git state changes and all GitHub writes outside Section 5.7, including staging, commits, pushes, branches, merges, releases and tags; force push; history rewrite; the Section 6.2 runs; exposing secrets; weakening security controls; changing live enforcement settings (Section 13) <a name="v21-l37"></a> |
 
 Rules for approval: <a name="v21-l39"></a>
 
@@ -67,12 +70,12 @@ Read-only inspection, explanation, review and drafts in chat need no issue. Crea
 
 1. **Inspect state** with read-only Git: current branch, `git status --short --branch`, unrelated changes. Preserve unrelated and untracked work; never discard, clean or stage it. <a name="v21-l54"></a>
 2. **Check for an existing issue** (Section 5.1 commands). If one fits, cite its real number and go to step 5. With no tracker (Section 11.2) or no lookup, ask the owner for a verifiable issue record or the Section 11.1 process, and wait. <a name="v21-l55"></a>
-3. **Propose the issue in chat, briefly**: title, purpose and background, exact scope, expected files, acceptance criteria, exclusions, dependencies and needed checks. Do not paste a full issue body. <a name="v21-l56"></a>
-4. **Ask the owner for explicit permission to create the issue, then wait.** A tool popup, or the lack of one, never replaces this permission. After approval, create it and report the **actual issue number and URL**. Never invent an issue number. <a name="v21-l57"></a>
+3. **Give a brief initial issue proposal in chat.** Summarize the title, purpose and background, exact scope, expected files, acceptance criteria, exclusions, dependencies and needed checks. Present the exact title and body at the separate approval step under Section 5.7. <a name="v21-l56"></a>
+4. **Follow Section 5.7 for issue creation.** Ask the owner to approve one attempt and the exact content, then wait. A tool popup, or the lack of one, never replaces this permission. Use a verified path, read back the result and report the **actual issue number and URL**. Never invent an issue number. <a name="v21-l57"></a>
 5. **Give the exact branch command** for the owner to run from the base branch of the selected strategy (Section 5.3; for example `git switch dev`, then `git switch -c feat/issue-123-short-topic`, or `main` in trunk-based projects), or reuse a current branch that fits. Wait until the owner confirms the branch is ready. Do not create or switch branches. <a name="v21-l58"></a>
 6. **Confirm the implementation scope** with the owner, then implement only inside it. <a name="v21-l59"></a>
 
-Issue creation does not authorize implementation, and implementation approval does not authorize Git operations. Do not mix unrelated changes in one issue, branch or commit. <a name="v21-l61"></a>
+Issue-write approval does not authorize implementation, and implementation approval does not authorize Git operations or issue writes. Do not mix unrelated changes in one issue, branch or commit. <a name="v21-l61"></a>
 
 ### 4.2 Implementation
 
@@ -103,13 +106,13 @@ Report only the applicable items, grouped and brief: <a name="v21-l86"></a>
 2. Files created, modified, deleted; what changed and why; deviations from approved scope; references used (Section 8.5). <a name="v21-l89"></a>
 3. Checks the agent ran, with actual results; the owner batch (Section 4.3); pending Section 6.1 and 6.2 runs listed separately. <a name="v21-l90"></a>
 4. Limitations and risks. <a name="v21-l91"></a>
-5. Suggested staging commands (explicit paths), commit message and push command, as suggestions only. <a name="v21-l92"></a>
+5. Exact Owner-operated Git commands as applicable, including branch setup, staging (explicit paths), commit and push, and the suggested commit message. <a name="v21-l92"></a>
 6. PR draft (base, head, title, description, testing), with the target from the Section 5.3 table. A release PR (`dev` to `main`) is labelled provisional until the full diff is inspected. <a name="v21-l93"></a>
 7. The single best next terminal command and the single best next engineering step. <a name="v21-l94"></a>
 
 ## 5. Git and GitHub
 
-The owner performs every Git state change and every GitHub write. The one exception is issue creation by an agent after explicit approval (Section 4.1). Otherwise the agent only reads Git state and prepares commands. In these Git procedures, `dev` means the integration branch and `main` the release branch, as set in Section 11.2. <a name="v21-l98"></a>
+The owner performs every local and remote Git state change and all GitHub writes outside Section 5.7. Agents read Git state and prepare exact Owner-operated branch, staging, commit and push commands, commit messages, PR descriptions and merge instructions as applicable. In these Git procedures, `dev` means the integration branch and `main` the release branch, as set in Section 11.2. <a name="v21-l98"></a>
 
 ### 5.1 Read-only (allowed without asking)
 
@@ -123,7 +126,7 @@ The list below is not exhaustive. An owner request to perform one of these means
 - Remotes: `git push`, `git pull`, `git fetch`, `git remote add/set-url`, `git clone` into the project. <a name="v21-l109"></a>
 - Branches: create, switch, rename, delete (`git branch <name>`, `git branch -d/-D/-m`). <a name="v21-l110"></a>
 - Config and hooks: `git config` writes, `git -c ...`, `git -C ...`, `--git-dir`, `--work-tree`, `core.hooksPath`, `--no-verify`, `--no-gpg-sign`, editing anything under `.git/`. <a name="v21-l111"></a>
-- GitHub: editing or closing issues; creating or editing PRs, comments, reviews, releases, workflows, repository settings, rulesets or secrets; `gh api` write calls; `gh pr merge`; `gh workflow run`. Creating an issue is the single exception, allowed only through Section 4.1. <a name="v21-l112"></a>
+- GitHub: changing issue state or metadata, locking, transferring or deleting issues; creating, editing or deleting comments on issues, pull requests, commits or discussions; creating or editing PRs, reviews, releases, workflows, repository settings, rulesets or secrets; `gh api` writes outside Section 5.7; `gh pr merge`; `gh workflow run`. The only agent write operations are those in Section 5.7. <a name="v21-l112"></a>
 - Any script, Makefile target, IDE action or tool that performs the above indirectly. <a name="v21-l113"></a>
 
 ### 5.3 Branch strategies
@@ -165,7 +168,7 @@ The strategy, branch names and protected branches are set in Section 11.2. <a na
   - Targets and merge methods follow the table in Section 5.3; the owner merges. Issue PRs have a Conventional Commit title, release PRs use the Section 5.5 title, and sync and epic-update PRs need no issue. <a name="v21-l151"></a>
   - Issue links (issue PRs only): a PR into the repository's default branch uses `Closes #123`; otherwise `Refs #123`, and the owner closes the issue when the change reaches `main`. Task PRs into an epic branch use `Refs #<task-issue>`; the final epic PR lists `Closes #<epic-issue>` and `Closes #<task-issue>` for every task (or `Refs`, under the same rule). <a name="v21-l152"></a>
   - The description states the problem, the resulting behavior, validation (actual commands and outcomes), material limitations, and base and head. The owner merges only after required checks pass, required human review is done and conversations are resolved. <a name="v21-l153"></a>
-- When a commit is appropriate, provide: staging commands, commit message, push command, and the PR draft (base, head, title, description, testing section). These are suggestions only; **providing a command does not authorize running it**. <a name="v21-l154"></a>
+- When a commit is appropriate, provide exact staging, commit and push commands, the commit message and the PR draft (base, head, title, description, testing section). Include exact Owner-operated merge instructions when the PR is ready, subject to the required checks, review and conversation resolution. **Providing a command does not authorize running it.** <a name="v21-l154"></a>
 
 ### 5.5 Releases and hotfixes (the owner performs them)
 
@@ -180,17 +183,52 @@ The strategy, branch names and protected branches are set in Section 11.2. <a na
 
 Stop. Report the exact commands that ran and the resulting state (`git status`, `git log -3`), with secrets, personal data and sensitive arguments or output redacted. Do not "fix" it with more Git commands. Provide recovery options (for example via `git reflog`) for the owner to run. <a name="v21-l167"></a>
 
+### 5.7 Approved GitHub issue operations
+
+An agent may create one issue with an approved title and body, or update the title, body
+or both on one existing issue. This exception does not extend to pull requests, issue
+state, labels, assignees, milestones, comments or other fields or operations. Use §4.1
+for the issue and scope workflow. The following controls apply to each attempt.
+
+1. **Verify the target and path.** Use the configured GitHub host and repository. For
+   updates, read the exact issue by number and verify its identity and that it is an
+   issue, using a trustworthy type discriminator. GitHub Issues endpoints can return
+   pull requests. Use only an Owner-verified path that binds approval to the exact
+   destination, target, operation and content for one attempt and blocks broader writes.
+   Record its scope and verification under §13. Broad credentials, a tool prompt or a
+   promise to omit fields do not establish these controls.
+2. **Approve the exact change.** Present the repository, action, issue number for an
+   update, fields to change and exact proposed title/body, including any intentionally
+   empty value. For an update, identify the reviewed baseline and preserve unrelated
+   portions of any field being replaced. Obtain explicit Owner approval for this
+   specific attempt and exact content in the current turn or a clearly referenced
+   earlier turn. Send only approved, permitted content to the named destination.
+3. **Recheck and attempt once.** For updates, read the target immediately before the
+   write. Compare identity, current title/body and available revision information to
+   the approved baseline. Stop on a change or uncertainty and obtain fresh approval
+   for a revised proposal. Use a verified conditional write or another verified
+   control that excludes concurrent changes between the recheck and the applied write. A
+   re-read alone leaves a race. Submit only approved fields and omit all unrelated
+   fields. The path must prevent automatic retries that could repeat the write.
+4. **Read back and report.** Read the issue from the verified destination after the
+   attempt. Check identity, exact approved values and, for updates, preservation of
+   unchanged fields and unrelated content. Report the actual issue number and URL,
+   outcome and any mismatch or uncertainty. If the outcome is ambiguous, use only
+   allowed read-only inspection to determine it. Do not retry, correct or undo a write
+   under the original approval. Report any failure or missing control and leave the
+   operation to the Owner when no verified path is available.
+
 ## 6. Execution gates and model runs
 
 ### 6.1 Runs that need approval (Tier 2)
 
-AI tools may run the following only with explicit approval of the **specific run**, and only without real or project data; Section 6.2 takes precedence, including for API calls: <a name="v21-l173"></a>
+AI tools may perform the following only with explicit Owner approval for the **specific run** and only without real or project data. Section 6.2 takes precedence, including for API calls. The list excludes read-only lookups permitted by Section 5.1 and the narrow GitHub issue operations governed by Section 5.7. Those issue operations, including API requests for them, follow Section 5.7's approval and verified-path requirements. <a name="v21-l173"></a>
 
 - Performance benchmarks and load tests that involve no model run. <a name="v21-l175"></a>
 - Scripts that generate data files, load data into a database, change database schema or accounts, or regenerate saved evidence or artifacts, including throwaway containers and integration tests that need a loaded database. <a name="v21-l176"></a>
-- Calls to paid or external services, including LLM APIs, apart from the documentation search and reading in Section 5.1. Direct API requests, sign-in flows and file downloads always need approval. <a name="v21-l177"></a>
+- Calls to paid or external services, including LLM APIs, and direct API requests, sign-in flows and file downloads. <a name="v21-l177"></a>
 - Large downloads, large data processing, GPU/CUDA, cloud, deployment or other costly compute. <a name="v21-l178"></a>
-- Any other agent-initiated outbound network access, such as package downloads, apart from the read-only lookups and documentation reading in Section 5.1. <a name="v21-l179"></a>
+- Any other agent-initiated outbound network access, such as package downloads. <a name="v21-l179"></a>
 
 Rules: <a name="v21-l181"></a>
 
@@ -297,7 +335,7 @@ Scale these practices to project scope, maturity (Section 11.2) and deployment n
 - No AI attribution: do not credit AI tools as authors or contributors (tool names as credits, vendor branding, "generated by" text, AI co-author trailers) in branch names, commits, issues, PRs or project documents unless the owner asks. Factual references to tools are allowed. This `AGENTS.md` is the AI-use declaration and no separate AI-use file is kept; record any externally required wording in Section 11.2. <a name="v21-l283"></a>
 - Use a neutral, professional voice in project documents and artifacts, including README files, reports, notebooks, and code comments. Governance documents, operational instructions, and adoption records may use defined governance roles such as Owner where needed to identify authority, responsibilities, or an approval decision. In other artifacts, do not refer to the owner by a role, title, or stand-in. Prefer wording that needs no person, or use the owner's name or GitHub link (Section 11.2). The owner reviews all content, and accepted work is the owner's. Record decisions neutrally and never invent approval or acceptance. <a name="v21-l284"></a>
 - Write documents in a natural, human style: plain and specific wording, varied sentences, and only the detail the reader needs. Avoid AI-sounding patterns such as filler openings, hype words, needless lists or headings, repeated summaries and boilerplate disclaimers. <a name="v21-l285"></a>
-- Do not paste whole files, full patches or full issue bodies into chat unless asked. Summarize and link to the file. <a name="v21-l286"></a>
+- Do not paste whole files, full patches or full issue bodies into chat unless asked. Summarize and link to the file. Show the exact proposed issue content when seeking approval under Section 5.7. <a name="v21-l286"></a>
 
 ---
 
@@ -414,9 +452,9 @@ This policy governs agent behavior. Verify technical enforcement outside the ins
   - secret scanning, push protection and Dependabot (or equivalent) on; no push credentials inside the agent sandbox <a name="v21-l367"></a>
 - **Continuous integration:** the configured ungated checks run on every PR to a protected or epic branch, and on merge-queue candidates. Section 6.1 and 6.2 runs never start from ordinary PR or merge-queue events; where they exist in CI, only the owner starts them. <a name="v21-l368"></a>
 - **Repository files:** `CONTRIBUTING.md`, issue templates, a PR template with a checklist (issue linked, checks run, limitations stated), `CODEOWNERS`, `SECURITY.md`. <a name="v21-l369"></a>
-- **Codex:** use supported `forbidden` rules for Git and GitHub writes within their documented scope, with conservative approvals and sandbox settings. Verify command-rule coverage and enforce the same boundary on other paths. See [AI tool governance](ai-tool-governance.md#openai-codex). <a name="v21-l370"></a>
+- **Codex:** use supported `forbidden` rules for Owner-only Git and GitHub writes within their documented scope, with conservative approvals and sandbox settings. Verify command-rule coverage and enforce the same boundary on other paths. See [AI tool governance](ai-tool-governance.md#openai-codex). <a name="v21-l370"></a>
 - **Claude Code:** use supported `permissions.deny` rules and a `PreToolUse` hook with project settings where supported. Verify precedence, execution surface, sandbox boundaries and other paths. See [AI tool governance](ai-tool-governance.md#anthropic-claude-code). <a name="v21-l371"></a>
-- **Verification of enforcement:** shell rules do not cover every path. Through each enabled path (shell, GitHub connector or app, IDE actions, subagents, notebooks, APIs, CI), the owner confirms that owner-only Git and GitHub writes are denied, that issue creation requires the Section 4.1 approval, that Section 6.2 runs are blocked, that documentation reading (Section 5.1) uses generic search terms, sends no repository content, credentials or tool-attached context, and reaches only public documentation pages, including after redirects, and that the agent has no push credentials. Record any path where a ban stays advisory; untested denials are candidate controls only. <a name="v21-l372"></a>
+- **Verification of enforcement:** shell rules do not cover every path. Through each enabled path (shell, GitHub connector or app, IDE actions, subagents, notebooks, APIs, CI), the owner confirms that owner-only Git and GitHub writes are denied, that issue writes are denied or constrained and approved under Section 5.7, that Section 6.2 runs are blocked, that documentation reading (Section 5.1) uses generic search terms, sends no repository content, credentials or tool-attached context, and reaches only public documentation pages, including after redirects, and that the agent has no push credentials. Record any path where a ban stays advisory; untested denials are candidate controls only. <a name="v21-l372"></a>
 
 If an enforcement layer blocks an action, follow Section 3: stop and report. Only the owner changes or disables live settings and owner-managed tool configuration. Within approved scope, agents may edit repository files that define controls (for example CI workflows or templates), but never to weaken a protection, and never apply live changes or trigger workflows. <a name="v21-l374"></a>
 
@@ -433,9 +471,9 @@ Adopting projects record their own clause-level applicability and placement.
 | --- | --- | --- | --- |
 | §1 | [14](#v21-l14) [15](#v21-l15) [16](#v21-l16) [17](#v21-l17) [18](#v21-l18) [19](#v21-l19) | [Authority and roles](../AGENTS.md#authority-and-roles) and the prohibition on fabrication in [Evidence and handoff](../AGENTS.md#evidence-and-handoff). | Consult §1 when authority is unclear, instructions conflict, or an instruction is ambiguous for a consequential action. Never pick the more permissive reading. |
 | §2 | [23](#v21-l23) [24](#v21-l24) [25](#v21-l25) [26](#v21-l26) [27](#v21-l27) [28](#v21-l28) | [Authority and roles](../AGENTS.md#authority-and-roles) states role assignment, review independence, agent agreement and approval gates. | Read §§2 and 9 before a review, reviewer handoff or disposition of findings. |
-| §3 | [32](#v21-l32) [34](#v21-l34) [35](#v21-l35) [36](#v21-l36) [37](#v21-l37) [39](#v21-l39) [41](#v21-l41) [42](#v21-l42) [43](#v21-l43) [44](#v21-l44) [45](#v21-l45) [46](#v21-l46) | [Permissions](../AGENTS.md#permissions) states tiers, exact approval gates, non-transfer, and execution and edit boundaries. [Authority and roles](../AGENTS.md#authority-and-roles) states stop and no bypass. | Read the relevant operation procedure before acting. The Tier 0 lookup limits and Tier 2 execution details are in §§5–6. |
+| §3 | [32](#v21-l32) [34](#v21-l34) [35](#v21-l35) [36](#v21-l36) [37](#v21-l37) [39](#v21-l39) [41](#v21-l41) [42](#v21-l42) [43](#v21-l43) [44](#v21-l44) [45](#v21-l45) [46](#v21-l46) | [Permissions](../AGENTS.md#permissions) states tiers, exact approval gates, non-transfer, and execution and edit boundaries. [Authority and roles](../AGENTS.md#authority-and-roles) states stop and no bypass. | Read the relevant operation procedure before acting. The Tier 0 lookup limits and Tier 2 issue-write and execution details are in §§5–6. |
 | §4 | [52](#v21-l52) [54](#v21-l54) [55](#v21-l55) [56](#v21-l56) [57](#v21-l57) [58](#v21-l58) [59](#v21-l59) [61](#v21-l61) [65](#v21-l65) [66](#v21-l66) [67](#v21-l67) [68](#v21-l68) [69](#v21-l69) [70](#v21-l70) [71](#v21-l71) [72](#v21-l72) [76](#v21-l76) [78](#v21-l78) [79](#v21-l79) [81](#v21-l81) [82](#v21-l82) [86](#v21-l86) [88](#v21-l88) [89](#v21-l89) [90](#v21-l90) [91](#v21-l91) [92](#v21-l92) [93](#v21-l93) [94](#v21-l94) | [Workflow and paths](../AGENTS.md#workflow-and-paths) states the approval sequence and scope boundaries. [Data and execution](../AGENTS.md#data-and-execution) and [Evidence and handoff](../AGENTS.md#evidence-and-handoff) state check limits and reporting duties. | Read §§4.1–4.2 and 7 before edits, §4.2 for dependency changes, and §§4.3–4.4 before checks and handoff. Consult §8.5 before material engineering decisions and §12 for applicable project-type requirements. |
-| §5 | [98](#v21-l98) [102](#v21-l102) [106](#v21-l106) [108](#v21-l108) [109](#v21-l109) [110](#v21-l110) [111](#v21-l111) [112](#v21-l112) [113](#v21-l113) [117](#v21-l117) [119](#v21-l119) [121](#v21-l121) [122](#v21-l122) [123](#v21-l123) [125](#v21-l125) [126](#v21-l126) [127](#v21-l127) [128](#v21-l128) [130](#v21-l130) [132](#v21-l132) [133](#v21-l133) [134](#v21-l134) [135](#v21-l135) [136](#v21-l136) [137](#v21-l137) [138](#v21-l138) [139](#v21-l139) [141](#v21-l141) [142](#v21-l142) [143](#v21-l143) [147](#v21-l147) [148](#v21-l148) [149](#v21-l149) [150](#v21-l150) [151](#v21-l151) [152](#v21-l152) [153](#v21-l153) [154](#v21-l154) [158](#v21-l158) [159](#v21-l159) [160](#v21-l160) [161](#v21-l161) [162](#v21-l162) [163](#v21-l163) [167](#v21-l167) | [Git and GitHub](../AGENTS.md#git-and-github) states the command boundary, reserved flags, write prohibition and stop/report rule. [Repository profile](../AGENTS.md#repository-profile) states the local branch strategy. | Consult §§5.1–5.2 before Git or GitHub commands and §5 before preparing branch, commit, PR, release or recovery commands. |
+| §5 | [98](#v21-l98) [102](#v21-l102) [106](#v21-l106) [108](#v21-l108) [109](#v21-l109) [110](#v21-l110) [111](#v21-l111) [112](#v21-l112) [113](#v21-l113) [117](#v21-l117) [119](#v21-l119) [121](#v21-l121) [122](#v21-l122) [123](#v21-l123) [125](#v21-l125) [126](#v21-l126) [127](#v21-l127) [128](#v21-l128) [130](#v21-l130) [132](#v21-l132) [133](#v21-l133) [134](#v21-l134) [135](#v21-l135) [136](#v21-l136) [137](#v21-l137) [138](#v21-l138) [139](#v21-l139) [141](#v21-l141) [142](#v21-l142) [143](#v21-l143) [147](#v21-l147) [148](#v21-l148) [149](#v21-l149) [150](#v21-l150) [151](#v21-l151) [152](#v21-l152) [153](#v21-l153) [154](#v21-l154) [158](#v21-l158) [159](#v21-l159) [160](#v21-l160) [161](#v21-l161) [162](#v21-l162) [163](#v21-l163) [167](#v21-l167) | [Git and GitHub](../AGENTS.md#git-and-github) states the command boundary, reserved flags, narrow issue exception and stop/report rule. [Repository profile](../AGENTS.md#repository-profile) states the local branch strategy. | Consult §§5.1–5.2 before Git or GitHub commands and §5 before preparing branch, commit, PR, release or recovery commands. Consult §5.7 before any approved issue write. |
 | §6 | [173](#v21-l173) [175](#v21-l175) [176](#v21-l176) [177](#v21-l177) [178](#v21-l178) [179](#v21-l179) [181](#v21-l181) [183](#v21-l183) [184](#v21-l184) [185](#v21-l185) [186](#v21-l186) [190](#v21-l190) [191](#v21-l191) [192](#v21-l192) [193](#v21-l193) [194](#v21-l194) [195](#v21-l195) [199](#v21-l199) [200](#v21-l200) [201](#v21-l201) | [Permissions](../AGENTS.md#permissions) states the separate approval gate. [Data and execution](../AGENTS.md#data-and-execution) states prohibited data, models and runs, and the toy-model boundary. | Consult §§4.3 and 6 before checking or classifying or preparing a gated run. Test-seal details apply to projects with protected evaluation data. |
 | §7 | [207](#v21-l207) [209](#v21-l209) [210](#v21-l210) [211](#v21-l211) [212](#v21-l212) [213](#v21-l213) [214](#v21-l214) [218](#v21-l218) [219](#v21-l219) [220](#v21-l220) [221](#v21-l221) [222](#v21-l222) [223](#v21-l223) | [Workflow and paths](../AGENTS.md#workflow-and-paths) and [Data and execution](../AGENTS.md#data-and-execution) state containment, protected paths, raw-input immutability, and secret and privacy safeguards. | Read §7 before writes or any operation involving data or protected paths. §7 supplies layout, provenance and detailed handling requirements. |
 | §8 | [229](#v21-l229) [231](#v21-l231) [233](#v21-l233) [234](#v21-l234) [235](#v21-l235) [236](#v21-l236) [237](#v21-l237) [238](#v21-l238) [239](#v21-l239) [240](#v21-l240) [244](#v21-l244) [245](#v21-l245) [246](#v21-l246) [247](#v21-l247) [251](#v21-l251) [253](#v21-l253) [254](#v21-l254) [255](#v21-l255) [259](#v21-l259) [260](#v21-l260) [264](#v21-l264) [265](#v21-l265) [266](#v21-l266) [267](#v21-l267) | [Evidence and handoff](../AGENTS.md#evidence-and-handoff) states evidence integrity, the lifecycle source-verification duty and the limits on reuse and execution. | Consult §8.5 before proposing or making material engineering decisions and §8 before reporting evidence. Section 8 defines status terms, evidence fields, quality criteria and source verification. |
@@ -454,11 +492,14 @@ ranges refer to the same tagged baseline.
 | --- | --- |
 | 14–15, 17–18 | Identify the actual authority sources after the split. Preserve precedence, default-deny, the untrusted-data boundary, and the requirement to stop on conflicts or consequential ambiguity. Never pick the more permissive reading. |
 | 70 | Extend the implementation reference duty from design to all material engineering decisions. Preserve the requirement to base decisions on authoritative sources and show references in chat. |
-| 98 | Clarify that branch names are conventions for the Git procedures, with Owner-only operations preserved. |
+| 36–37, 56–57, 61, 112, 177, 286, 372 | Apply the G01 successor decision under §5.7. Preserve one-attempt approval, issue/branch/scope separation, Owner-only Git and other GitHub writes, separate execution approvals and verification per path. Follow the brief initial proposal with exact issue content for the approval decision. |
+| 92, 154 | Make the exact Owner-operated branch, staging, commit, push and merge handoff explicit. Preserve commit and PR drafting and the separation between drafting and execution. |
+| 98 | Preserve the historical clarification that `dev` and `main` are branch conventions for the Git procedures, with Owner-only operations preserved. The G01 successor decision extends the issue-creation exception to approved title/body updates under §5.7. |
 | 194 | Make the permitted toy-model interface and output-shape check explicit under Tier 1 while retaining all prohibited model and data runs. |
 | 264–267 | Extend source verification across the lifecycle and define currency, applicability, evidence limits and qualified reuse. Preserve authoritative sourcing, the trivial-work exemption, verification status, reference history, the same-PR register and its scope gate. |
 | 272 | Add independent source and applicability verification for material review conclusions. Preserve the required findings fields and distinctions and record unresolved evidence as unverified. |
 | 284 | Allow defined roles in governance documents, operational instructions, and adoption records where they identify authority, responsibilities, or decisions. Preserve neutral professional writing, the restriction on role labels and stand-ins in other artifacts, and evidence of approval and acceptance. |
 | 294, 298, 302–319 | Replace template placeholders with specific adoption record fields. Preserve approved deviations, project profile and applicable safeguards. |
 | 323 | Clarify the cumulative applicability of project-type safeguards. |
-| 360, 370–371 | Preserve enforcement requirements and qualify tool guidance by current version and execution surface. |
+| 360, 371 | Preserve enforcement requirements and qualify tool guidance by current version and execution surface. |
+| 370 | Replace fixed Codex rules locations with version- and surface-verified guidance. Apply `forbidden` rules to Owner-only Git and GitHub writes within their documented outside-sandbox scope. Verify in-sandbox and other paths separately, with issue creation and title/body updates denied wherever the §5.7 controls are unverified. |

@@ -38,9 +38,10 @@ project's operational file from its own profile and effective instruction budget
 | [References](docs/references.md) | Authoritative sources and applicability limits. |
 | [Changelog](CHANGELOG.md) | Release history and unreleased changes. |
 
-Operational instructions guide agent behavior. Each project separately records the configuration
-it applies and the enforcement it observes. Check instruction discovery in the installed tool
-and surface before relying on a file, import or override.
+Verify instruction discovery, effective budgets and mandatory safeguards in a fresh session on
+each applicable tool and surface. Record configuration and observed enforcement by execution
+path. The [GitHub issue procedure](docs/governance-core.md#57-approved-github-issue-operations)
+defines the limited writes an agent can make with exact approval and verified controls.
 
 Framework releases follow [Semantic Versioning](https://semver.org/). This repository integrates
 issue branches through reviewed pull requests into `dev`. Tagged releases land on `main`.
