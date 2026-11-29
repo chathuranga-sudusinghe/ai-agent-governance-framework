@@ -226,6 +226,13 @@ repository. Inspect workflow triggers and job permissions where configured. Veri
 credential isolation by checking capability and credential-source presence without
 printing values. Record unsupported controls and paths.
 
+For issue closure, the Owner confirms the actual default branch and, on GitHub, the
+automatic-closing setting under `Settings → General → Issues`. Check incoming
+commit messages, PR descriptions and Development links against the approved completion
+milestone. Record separately what was verified for merged linked PRs and commit-message
+keywords. Apply [core §5.4](governance-core.md#54-commits-and-pull-requests) when a trigger
+is unsuitable or remains unverified.
+
 For a negative check with potential side effects, use an approved disposable target
 and synthetic markers only. In a read-only review session, verify permitted reads and
 denied fixture writes through both shell and file tools. In an implementation session,

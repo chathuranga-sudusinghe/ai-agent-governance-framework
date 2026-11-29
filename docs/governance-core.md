@@ -112,7 +112,7 @@ Report only the applicable items, grouped and brief: <a name="v21-l86"></a>
 
 ## 5. Git and GitHub
 
-The owner performs every local and remote Git state change and all GitHub writes outside Section 5.7. Agents read Git state and prepare exact Owner-operated branch, staging, commit and push commands, commit messages, PR descriptions and merge instructions as applicable. In these Git procedures, `dev` means the integration branch and `main` the release branch, as set in Section 11.2. <a name="v21-l98"></a>
+The owner performs every local and remote Git state change and all GitHub writes outside Section 5.7. Agents read Git state and prepare exact Owner-operated branch, staging, commit and push commands, commit messages, PR descriptions and merge instructions as applicable. These procedures use `dev` for the integration branch and `main` for the stable release branch. Apply the branch names and roles recorded in Section 11.2, including when a project uses one branch for both roles. <a name="v21-l98"></a>
 
 ### 5.1 Read-only (allowed without asking)
 
@@ -131,17 +131,17 @@ The list below is not exhaustive. An owner request to perform one of these means
 
 ### 5.3 Branch strategies
 
-The strategy, branch names and protected branches are set in Section 11.2. <a name="v21-l117"></a>
+The strategy, branch names and protected branches are set in Section 11.2. Record the roles separately even when they share a branch. The **default branch** is the repository host's configured base for new pull requests. The **integration branch** receives reviewed changes. The **stable release branch** is the source of stable releases. In the preferred integration-branch configuration, `dev` is both default and integration and `main` is reserved for stable releases. Projects may map these roles differently. Issue completion follows Section 5.4. <a name="v21-l117"></a>
 
-| Strategy | Integration branch | Fits when <a name="v21-l119"></a> |
+| Strategy | Branch that receives the work | Fits when <a name="v21-l119"></a> |
 | --- | --- | --- |
-| Integration branch (default) | `dev` | Changes are batched into releases; CI is still growing; team-workflow practice <a name="v21-l121"></a> |
+| Integration branch (preferred where it fits) | `dev` | Changes are batched into releases; CI is still growing; team-workflow practice <a name="v21-l121"></a> |
 | Trunk-based | `main` | Small, frequent releases; strong CI and fast rollback <a name="v21-l122"></a> |
 | Epic add-on (integration-branch strategy only) | A temporary `epic/...` branch | One large feature built in parts must reach `dev` complete <a name="v21-l123"></a> |
 
 - **All strategies:** one issue per feature, task, hotfix or epic branch. Feature, task and hotfix branches are short-lived and deleted after merge; an epic branch is kept until its final PR merges, then deleted (Section 13). Never commit or push directly to a protected branch. <a name="v21-l125"></a>
-- **Integration branch:** `dev` and `main` are protected. `dev` receives only reviewed PRs. `main` holds released, stable code and receives only release PRs from `dev` and hotfix PRs. Every release is tagged. <a name="v21-l126"></a>
-- **Trunk-based:** `main` is the protected integration and release branch, so `dev` means `main`; the release-PR, sync and epic rows and rules do not apply, and releases follow Section 5.5. Feature branches live hours or a few days. Incomplete work is merged only behind an existing feature flag that is off by default, or not at all. Defects on `main` are corrected by a revert or fix PR, never by rewriting history. <a name="v21-l127"></a>
+- **Integration branch:** `dev` and `main` are protected. `dev` receives only reviewed PRs. `main` is reserved for stable releases and receives only release PRs from `dev` and hotfix PRs. Every release is tagged. <a name="v21-l126"></a>
+- **Trunk-based:** one protected trunk (for example `main`) serves as the integration and stable release branch. Use that trunk for the applicable roles in the table and procedures. The separate release-PR, sync and epic rows and rules do not apply. Releases follow Section 5.5. Feature branches live hours or a few days. Incomplete work is merged only behind an existing feature flag that is off by default, or not at all. Defects on the trunk are corrected by a revert or fix PR, never by rewriting history. <a name="v21-l127"></a>
 - **Epic add-on** (only when Section 11.2 allows it): the feature has an epic issue and an `epic/issue-<n>-<topic>` branch from `dev`. Each part has a task issue referencing the epic issue and a task branch from the epic branch. The epic branch receives changes only through PRs, and `dev` is merged into it regularly, at least before the final PR. When the feature is complete and its checks pass, one PR lands the epic branch on `dev`; the epic branch is then deleted. <a name="v21-l128"></a>
 
 | Work | Base branch | Branch name | PR target and merge method <a name="v21-l130"></a> |
@@ -166,9 +166,17 @@ The strategy, branch names and protected branches are set in Section 11.2. <a na
 - Commit messages: Conventional Commits (`feat(scope): summary`), imperative, factual, one logical change each, include the issue number (for example `(#123)`). No AI attribution (Section 10). <a name="v21-l149"></a>
 - Pull requests: <a name="v21-l150"></a>
   - Targets and merge methods follow the table in Section 5.3; the owner merges. Issue PRs have a Conventional Commit title, release PRs use the Section 5.5 title, and sync and epic-update PRs need no issue. <a name="v21-l151"></a>
-  - Issue links (issue PRs only): a PR into the repository's default branch uses `Closes #123`; otherwise `Refs #123`, and the owner closes the issue when the change reaches `main`. Task PRs into an epic branch use `Refs #<task-issue>`; the final epic PR lists `Closes #<epic-issue>` and `Closes #<task-issue>` for every task (or `Refs`, under the same rule). <a name="v21-l152"></a>
+  - Issue references: use `Refs #123` or a plain issue reference for intermediate work and whenever closure will be manual. Before any merge that should leave the issue open, check the PR description, incoming commits, generated squash or merge message, and existing closing links. If an unintended closing trigger is found or cannot be ruled out, stop the affected merge recommendation and refer it to the Owner. <a name="v21-l152"></a>
   - The description states the problem, the resulting behavior, validation (actual commands and outcomes), material limitations, and base and head. The owner merges only after required checks pass, required human review is done and conversations are resolved. <a name="v21-l153"></a>
 - When a commit is appropriate, provide exact staging, commit and push commands, the commit message and the PR draft (base, head, title, description, testing section). Include exact Owner-operated merge instructions when the PR is ready, subject to the required checks, review and conversation resolution. **Providing a command does not authorize running it.** <a name="v21-l154"></a>
+
+**Issue completion and closure**
+
+- The Owner approves verifiable acceptance criteria for each issue under the project profile in Section 11.2 and verifies their completion. The Owner may authorize automatic closure only after verifying that the actual platform trigger closes the intended issue at the approved completion point, with every criterion already satisfied or satisfied by that event. If automatic closure is unsuitable, disabled or unverified, use non-closing references and the Owner closes the issue manually after verification. Issue-state changes remain Owner-only under Section 5.2.
+- GitHub documents that closing keywords in PR descriptions apply when the PR targets the actual default branch, and that a closing keyword in a commit message can close the issue when that commit is merged into the default branch. Manually linked PRs can also trigger closure when merged into the default branch. Verify any existing PR or branch links and the applicable repository settings before relying on a trigger. GitHub documents a setting for merged linked PRs. Verify commit-message behavior separately before relying on that setting to prevent closure. See the [GitHub source register](references.md#repository-and-supply-chain-controls).
+- **Integration and trunk.** If verified integration completes an issue, a qualifying merge may close it automatically. Use a non-closing reference when the integration merge cannot trigger closure, such as a GitHub merge into a non-default branch, or when verification remains after the merge. The Owner then closes the issue manually after verification. Apply the same criteria when the trunk serves as both integration and release branch.
+- **Release-dependent issues and hotfixes.** Keep non-closing references through every intermediate merge, including the stable branch merge if publication or another acceptance check is still due. The Owner verifies the required release evidence and closes the issue manually if completion occurs after the merge. Apply the same rule to a hotfix and its follow-up sync.
+- **Epic and tasks.** Use non-closing references for task PRs into the epic branch. The final epic PR references the epic and its task issues, using a closing trigger only for issues that independently qualify at that merge. The Owner can close a task manually after verified completion on the epic branch. Issues requiring integration or release stay open through any earlier milestone.
 
 ### 5.5 Releases and hotfixes (the owner performs them)
 
@@ -358,6 +366,7 @@ Record intentional deviations from the common core with the affected rule, appro
 - Repository host, issue tracker and default branch. Document any approved alternative to an issue tracker in Section 11.1. <a name="v21-l306"></a>
 - Selected branch strategy and whether epic branches are allowed. <a name="v21-l307"></a>
 - Integration, release and protected branches and merge methods under Section 5.3. <a name="v21-l308"></a>
+- Issue completion policy under Section 5.4, including who approves criteria and closes issues, what evidence is required at integration or stable release, and which verified platform triggers and settings can be used. Record actual default-branch and closure settings separately from the intended profile, with verification gaps.
 - Repository AI-use declaration and any required external wording and location. <a name="v21-l309"></a>
 - Engineering maturity and measurable reliability, performance and security targets, or record that none are defined. <a name="v21-l310"></a>
 - Stack, toolchain versions, entry points, package manager and dependent services. <a name="v21-l311"></a>
@@ -494,7 +503,8 @@ ranges refer to the same tagged baseline.
 | 70 | Extend the implementation reference duty from design to all material engineering decisions. Preserve the requirement to base decisions on authoritative sources and show references in chat. |
 | 36–37, 56–57, 61, 112, 177, 286, 372 | Apply the G01 successor decision under §5.7. Preserve one-attempt approval, issue/branch/scope separation, Owner-only Git and other GitHub writes, separate execution approvals and verification per path. Follow the brief initial proposal with exact issue content for the approval decision. |
 | 92, 154 | Make the exact Owner-operated branch, staging, commit, push and merge handoff explicit. Preserve commit and PR drafting and the separation between drafting and execution. |
-| 98 | Preserve the historical clarification that `dev` and `main` are branch conventions for the Git procedures, with Owner-only operations preserved. The G01 successor decision extends the issue-creation exception to approved title/body updates under §5.7. |
+| 98 | Preserve `dev` and `main` as conventions for the integration and stable release roles. Apply the project profile's branch names and roles, including one branch serving both roles. Owner-only operations are preserved. The G01 successor decision extends the issue-creation exception to approved title/body updates under §5.7. |
+| 117, 119, 121, 126–127, 152 | Distinguish project-specific default, integration and stable release roles while retaining protected reviewed workflows. Use approved completion criteria and verified closure behavior in place of default-branch or `main` membership as a completion rule. Preserve issue references and Owner closure authority. |
 | 194 | Make the permitted toy-model interface and output-shape check explicit under Tier 1 while retaining all prohibited model and data runs. |
 | 264–267 | Extend source verification across the lifecycle and define currency, applicability, evidence limits and qualified reuse. Preserve authoritative sourcing, the trivial-work exemption, verification status, reference history, the same-PR register and its scope gate. |
 | 272 | Add independent source and applicability verification for material review conclusions. Preserve the required findings fields and distinctions and record unresolved evidence as unverified. |
