@@ -4,7 +4,17 @@ Versions follow [Semantic Versioning](https://semver.org/). Each release is tagg
 
 ## Unreleased
 
-Changes after v3.0.0 will be recorded here.
+Target release v3.0.1.
+
+### Fixed
+
+- Distinguish the default, integration and stable release branch roles in each project profile.
+  The preferred integration-branch configuration uses `dev` as default and integration, with
+  `main` for stable releases. Trunk-based projects and epic workflows remain supported.
+- Tie issue closure to approved completion criteria and verified platform behavior. Keep
+  intermediate PRs and commits non-closing, including integration and hotfix work awaiting a
+  stable release. The Owner closes issues manually after verification when automatic closure
+  is unsuitable or unverified.
 
 ## v3.0.0 (2026-11-29)
 
