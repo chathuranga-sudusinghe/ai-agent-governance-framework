@@ -4,6 +4,10 @@ Versions follow [Semantic Versioning](https://semver.org/). Each release is tagg
 
 ## Unreleased
 
+## v3.1.0
+
+This is the first release of the AI Agent Governance Framework licensed under Apache License 2.0.
+
 ### Added
 
 - Adopt [Apache License 2.0](LICENSE) for original framework material and add a
