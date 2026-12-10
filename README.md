@@ -38,6 +38,8 @@ project's operational file from its own profile and effective instruction budget
 | [AI tool governance](docs/ai-tool-governance.md) | Risk profiles, tool configuration, and verification by execution path. |
 | [References](docs/references.md) | Authoritative sources and applicability limits. |
 | [Changelog](CHANGELOG.md) | Release history and unreleased changes. |
+| [LICENSE](LICENSE) | Apache License 2.0 terms. |
+| [NOTICE](NOTICE) | Copyright attribution. |
 
 Verify instruction discovery, effective budgets and mandatory safeguards in a fresh session on
 each applicable tool and surface. Record configuration and observed enforcement by execution
@@ -47,3 +49,11 @@ defines the limited writes an agent can make with exact approval and verified co
 Framework releases follow [Semantic Versioning](https://semver.org/). This repository integrates
 issue branches through reviewed pull requests into `dev`. Tagged releases land on `main`.
 Use the documentation at the adopted tag for the applicable framework version.
+
+## License
+
+The [Apache License 2.0](LICENSE) applies to original framework material in
+distributions that include the license. See [NOTICE](NOTICE) for copyright
+attribution. The tagged releases `v2.0.0`, `v2.1.0`, `v3.0.0`, and `v3.0.1`
+are outside the scope of this license grant.
+Referenced third-party material remains subject to its applicable terms.

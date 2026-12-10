@@ -4,8 +4,9 @@ This register records sources used by the master framework. Adopting projects ke
 own applicable source register and verification evidence. See the
 [adoption procedure](project-adoption.md#2-verify-current-sources-and-determine-applicability).
 
-Sources below were checked on **2026-11-29**. “Living, unversioned” means the cited public
-page has no fixed edition recorded here. Product documentation describes published behavior.
+Unless otherwise noted, sources were checked on **2026-11-29**. “Living, unversioned” means
+the cited public page has no fixed edition recorded here. Product documentation describes
+published behavior.
 Compatibility with the installed version, operating system, surface and settings requires
 project-specific verification. Framework requirements are in the [governance core](governance-core.md).
 
@@ -15,6 +16,14 @@ project-specific verification. Framework requirements are in the [governance cor
 | --- | --- | --- | --- |
 | [AGENTS.md](https://agents.md/), AGENTS.md project | Living, unversioned | “Why AGENTS.md?” and nested-file guidance inform the operational file format. | Open format guidance. Each tool defines actual discovery, precedence and budgets. |
 | [Semantic Versioning](https://semver.org/#semantic-versioning-200), Semantic Versioning project | 2.0.0 | Sections 7–8 and the Summary inform a major release when the published adoption method changes incompatibly. | Formal versioning specification applied to the framework's documented adoption interface. |
+
+## Licensing
+
+| Source and publisher | Version and status | Verified | Relevant section and use | Scope |
+| --- | --- | --- | --- | --- |
+| [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0), Apache Software Foundation | Version 2.0, January 2004, published license | 2026-12-10 | §§1–6 and the appendix cover definitions, grants, redistribution, attribution, contributions, trademarks, and application. The official [plain-text edition](https://www.apache.org/licenses/LICENSE-2.0.txt) is included as [LICENSE](../LICENSE). | Applies to original material distributed under the license by a rights holder or authorized licensor. |
+| [Applying the Apache license, version 2.0](https://www.apache.org/legal/apply-license.html), Apache Software Foundation | Published guidance, unversioned | 2026-12-10 | “Applying the license to new software” and “Updating existing software” inform placement of the root license and [NOTICE](../NOTICE). | Guidance for ASF distributions. The license text governs the terms of this framework's grant. |
+| [Licensing a repository](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository), GitHub | Published product documentation, unversioned | 2026-12-10 | “Choosing the right license,” “Determining the location of your license,” and “Detecting a license” inform the root license, [README statement](../README.md#license), and publication check. | Describes GitHub behavior. Repository-specific detection is verified after publication. |
 
 ## OpenAI Codex
 
