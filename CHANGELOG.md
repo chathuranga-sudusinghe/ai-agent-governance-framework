@@ -4,7 +4,12 @@ Versions follow [Semantic Versioning](https://semver.org/). Each release is tagg
 
 ## Unreleased
 
-Changes after v3.0.1 will be recorded here.
+### Added
+
+- Adopt [Apache License 2.0](LICENSE) for original framework material and add a
+  [copyright notice](NOTICE). The license applies to distributions that include
+  it. The tagged releases `v2.0.0`, `v2.1.0`, `v3.0.0`, and `v3.0.1` are outside
+  the scope of this license grant.
 
 ## v3.0.1 (2026-11-29)
 
