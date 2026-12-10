@@ -4,6 +4,22 @@ Versions follow [Semantic Versioning](https://semver.org/). Each release is tagg
 
 ## Unreleased
 
+### Changed
+
+- Base agent assignments on task suitability, applicable `AGENTS.md` instructions,
+  execution capabilities and actual risks.
+- Simplify project classification, adoption records and verification. Reuse relevant
+  evidence, reverify materially affected paths and isolate blocked operations.
+- Document migration from v3.1.0 while retaining existing pins, records and
+  mandatory safeguards.
+- Clarify human accountability, accurate authorship and transparent AI-use disclosure.
+
+### Removed
+
+- Retire the preset risk profiles and the portfolio, personal, experimental and
+  learning project-context rule sets. Apply technical requirements and risk-based
+  controls to the work.
+
 ## v3.1.0
 
 This is the first release of the AI Agent Governance Framework licensed under Apache License 2.0.
