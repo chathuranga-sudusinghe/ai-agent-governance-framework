@@ -4,21 +4,25 @@ Versions follow [Semantic Versioning](https://semver.org/). Each release is tagg
 
 ## Unreleased
 
+## v3.2.0
+
+This release adds task-specific governance for human-led, AI-assisted engineering.
+Existing projects can keep their current pins, records and stricter local rules.
+See [migration guidance](docs/project-adoption.md#migrate-an-existing-project).
+
 ### Changed
 
 - Base agent assignments on task suitability, applicable `AGENTS.md` instructions,
   execution capabilities and actual risks.
 - Simplify project classification, adoption records and verification. Reuse relevant
   evidence, reverify materially affected paths and isolate blocked operations.
-- Document migration from v3.1.0 while retaining existing pins, records and
-  mandatory safeguards.
 - Clarify human accountability, accurate authorship and transparent AI-use disclosure.
 
 ### Removed
 
 - Retire the preset risk profiles and the portfolio, personal, experimental and
   learning project-context rule sets. Apply technical requirements and risk-based
-  controls to the work.
+  controls to the work. Mandatory safeguards continue to apply.
 
 ## v3.1.0
 
