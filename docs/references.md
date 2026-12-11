@@ -6,9 +6,8 @@ own applicable source register and verification evidence. See the
 
 Unless otherwise noted, sources were checked on **2026-11-29**. “Living, unversioned” means
 the cited public page has no fixed edition recorded here. Product documentation describes
-published behavior.
-Compatibility with the installed version, operating system, surface and settings requires
-project-specific verification. Framework requirements are in the [governance core](governance-core.md).
+published behavior. Verify compatibility details where they affect the task's execution path,
+applicable safeguards or risk. Framework requirements are in the [governance core](governance-core.md).
 
 ## Format and versioning
 
@@ -106,8 +105,8 @@ remain established. Identify reused evidence and the verification it relies on. 
 section when any of those conditions is uncertain. Independent reviewers must still verify
 decisive sources and their applicability for material technical conclusions under core §9.
 The materiality threshold for new source research leaves mandatory security, authorization,
-scientific integrity and evidence requirements in force, including G06 for adoption and
-material governance updates.
+scientific integrity and evidence requirements in force. G06 applies to the material decision
+and affected execution paths. Prior verification must still cover the evidence being reused.
 
 The entries in the table below retain the earlier verification record. During final
 remediation on 2026-11-29, the OpenAI documentation routes and the four Codex sections
@@ -496,3 +495,86 @@ before tagging. After authorization, merge the release PR into `main`, tag and v
 exact release commit, and publish the release notes. Use `Refs #23` for release work. Keep
 the issue open until the Owner verifies publication and all acceptance criteria, then
 close it manually. Sync `main` back into `dev` through the reviewed PR process.
+
+### Issue #28 candidate
+
+The Owner approved the seven-file implementation scope for
+[#28](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/issues/28)
+on 2026-12-11. The comparison baseline is published `v3.1.0` at
+`98fcd487585717db9ded0e5f3488f1c92f9667e3`. The candidate is the seven-file working
+tree on `refactor/issue-28-task-centric-governance`, based on `dev` at
+`41eddb924f8e72a0a253e1193b170c2cf7659e1f`. The two baseline revisions have identical
+tracked content. Scope approval covers preparation of the candidate. Independent
+review, applicable Owner verification and final acceptance require their own evidence.
+
+Static checks on 2026-12-11 covered the seven-file scope, diff whitespace, local
+Markdown links, baseline anchors, and preservation of historical records and core
+authorization, data, execution and evidence sections. These checks cover the
+documentation candidate. Fresh-session instruction behavior and technical
+enforcement still need evidence on the affected paths.
+
+The candidate uses engineering purpose and technical risk for classification.
+It simplifies preset check lists, disclosure of tool inventory details, applicability
+records and review dispositions. It retains the permission tiers, issue–branch–scope
+authorization, exact issue-write approval, protected paths and data, Owner-only work,
+independent review, and evidence duties. Published engineering claims remain subject
+to core §8. Existing pins, records and stricter approved project rules carry forward
+under the [migration guidance](project-adoption.md#migrate-an-existing-project).
+
+#### Independent review and correction decisions
+
+The Owner supplied the independent Claude review of the working-tree diff with
+SHA-256 `49f8c12dfeaf8524a0f6db47831a5c4d681a43f9e80b18112cb5e156b885bf61`.
+The review required three corrections. The Owner approved all three and the
+relevant minor improvements. The working-tree changes apply these dispositions.
+
+| Finding | Assessment and disposition |
+| --- | --- |
+| F1 — Stray table separator in §9 | Confirmed in the reviewed text. Remove the separator and keep the historical anchor. |
+| F2 — Crosswalk and adoption disagree on clause maps | Confirmed by comparing the crosswalk with adoption §2. Use clause-by-clause mapping when it resolves a material coverage question. |
+| F3 — §11.2 omits referenced profile details | Confirmed against §§2, 5.3 and 8.3. Record branch strategy and epic permission, relevant maturity and defined reliability targets, and tool interfaces where needed for handoffs. |
+| Minor documentation findings | List retired profiles and context rules in the changelog. Check end-of-file safeguards near an instruction limit. Point the core to the approval record without a transient status sentence. Remove the extra blank line in §4.2. |
+
+#### Release version and compatibility
+
+The Owner approved `v3.2.0` on 2026-12-11, superseding the earlier `v3.1.1`
+target. The independent review identified the task-specific procedures and
+simplified adoption options as backward-compatible additions to the documented
+adoption interface. The release therefore uses a minor version under SemVer §7.
+
+Projects can retain their existing pins, records, stricter local rules and check
+workflows. Projects that choose to adopt `v3.2.0` can reuse evidence that still
+covers the task and execution path. Required verification applies to affected
+paths where existing evidence no longer covers a material change.
+
+At the version decision, review sign-off on the corrected snapshot, applicable
+fresh-session verification and final Owner acceptance were pending. The
+integration record below documents the subsequent review and approval.
+
+| Source evidence | Application and limit |
+| --- | --- |
+| [NIST AI RMF 1.0 core](#material-engineering-decisions-and-independent-review), GOVERN 6.1, MEASURE 1.3 and 2.1, and MANAGE 4.1 | Reuse the 2026-11-29 verification for risk-based control selection, independent assessment and verification when capabilities change. This voluntary guidance informs the framework's procedures. It supplies no runtime or enforcement evidence. |
+| [AGENTS.md format, Codex and Claude Code guidance](#format-and-versioning) | Reuse the recorded instruction-format and discovery guidance, including the [Codex](#openai-codex) and [Claude Code](#anthropic-claude-code) limits. Demonstrate availability and behavior on the applicable execution path before relying on it. |
+| [Semantic Versioning 2.0.0](https://semver.org/#semantic-versioning-specification-semver), Semantic Versioning project, published specification, §§6–8 checked 2026-12-11 | Applies to changes to the framework's documented adoption interface. The compatibility judgment and the Owner's release target are recorded above. |
+
+#### Issue #28 integration and v3.2.0 release preparation
+
+[PR #34](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/pull/34)
+merged the corrected implementation into `dev` at
+`371d6f444370120f3f02928dad4bc3963a86884c`. Its validation summary records
+passing static documentation checks and independent technical review, resolution
+of all identified technical findings, Owner review and approval, and a release
+compatibility assessment.
+
+On 2026-12-11, the implementation commit
+`d1f0e42970679c22c235aa0752b0f3af5d3f9216` and the integration commit both
+resolved to Git tree `ec92eff0476a4e1cc154d08cef84b343f469b8eb`. The integrated
+diff from `41eddb924f8e72a0a253e1193b170c2cf7659e1f` matched the final candidate
+SHA-256 `93bc7a2d22632903ad1b9efb24e3e368d630e6859f6ecd2624ef0ae4914266c9`.
+
+The Owner approved release preparation under Issue #28 on
+`chore/issue-28-release-v3.2.0` from that integration commit. The scope covers
+`CHANGELOG.md` and this record. The implementation review carries forward.
+Fresh-session instruction loading and technical enforcement require separate
+evidence on affected paths before relying on those controls. After publication,
+record the published tag and resolved release commit.
