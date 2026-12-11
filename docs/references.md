@@ -547,12 +547,34 @@ workflows. Projects that choose to adopt `v3.2.0` can reuse evidence that still
 covers the task and execution path. Required verification applies to affected
 paths where existing evidence no longer covers a material change.
 
-Version approval records the release number. Review sign-off on the corrected
-snapshot, applicable fresh-session verification and final Owner acceptance
-remain pending. Record the published tag and resolved commit after publication.
+At the version decision, review sign-off on the corrected snapshot, applicable
+fresh-session verification and final Owner acceptance were pending. The
+integration record below documents the subsequent review and approval.
 
 | Source evidence | Application and limit |
 | --- | --- |
 | [NIST AI RMF 1.0 core](#material-engineering-decisions-and-independent-review), GOVERN 6.1, MEASURE 1.3 and 2.1, and MANAGE 4.1 | Reuse the 2026-11-29 verification for risk-based control selection, independent assessment and verification when capabilities change. This voluntary guidance informs the framework's procedures. It supplies no runtime or enforcement evidence. |
 | [AGENTS.md format, Codex and Claude Code guidance](#format-and-versioning) | Reuse the recorded instruction-format and discovery guidance, including the [Codex](#openai-codex) and [Claude Code](#anthropic-claude-code) limits. Demonstrate availability and behavior on the applicable execution path before relying on it. |
 | [Semantic Versioning 2.0.0](https://semver.org/#semantic-versioning-specification-semver), Semantic Versioning project, published specification, §§6–8 checked 2026-12-11 | Applies to changes to the framework's documented adoption interface. The compatibility judgment and the Owner's release target are recorded above. |
+
+#### Issue #28 integration and v3.2.0 release preparation
+
+[PR #34](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/pull/34)
+merged the corrected implementation into `dev` at
+`371d6f444370120f3f02928dad4bc3963a86884c`. Its validation summary records
+passing static documentation checks and independent technical review, resolution
+of all identified technical findings, Owner review and approval, and a release
+compatibility assessment.
+
+On 2026-12-11, the implementation commit
+`d1f0e42970679c22c235aa0752b0f3af5d3f9216` and the integration commit both
+resolved to Git tree `ec92eff0476a4e1cc154d08cef84b343f469b8eb`. The integrated
+diff from `41eddb924f8e72a0a253e1193b170c2cf7659e1f` matched the final candidate
+SHA-256 `93bc7a2d22632903ad1b9efb24e3e368d630e6859f6ecd2624ef0ae4914266c9`.
+
+The Owner approved release preparation under Issue #28 on
+`chore/issue-28-release-v3.2.0` from that integration commit. The scope covers
+`CHANGELOG.md` and this record. The implementation review carries forward.
+Fresh-session instruction loading and technical enforcement require separate
+evidence on affected paths before relying on those controls. After publication,
+record the published tag and resolved release commit.
