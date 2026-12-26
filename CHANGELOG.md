@@ -4,6 +4,22 @@ Versions follow [Semantic Versioning](https://semver.org/). Each release is tagg
 
 ## Unreleased
 
+### Added
+
+- Define a Tier 1 path for drafting review-policy amendments after adoption.
+- Require clickable citations where authoritative sources are used and matching
+  entries in the project reference register.
+
+### Changed
+
+- Make human review optional for solo projects from the effective date in the
+  Owner's recorded adoption decision. Require review by a different AI tool,
+  applicable checks, documented evidence and explicit Owner approval. See
+  [migration guidance](docs/project-adoption.md#migrate-an-existing-project) for
+  projects with an existing human review requirement.
+- Require at least one human review before merge in team, enterprise and
+  contributor projects by a qualified reviewer who did not implement the change.
+
 ## v3.2.0
 
 This release adds task-specific governance for human-led, AI-assisted engineering.
