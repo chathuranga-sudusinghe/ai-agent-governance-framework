@@ -2,6 +2,9 @@
 
 <p align="center"><strong>Human-led, AI-assisted engineering</strong></p>
 
+A governance framework for human-led, AI-assisted engineering. Maintained by
+[Chathuranga Sudusinghe](https://github.com/chathuranga-sudusinghe).
+
 Define what AI tools may do in a project, who approves their work, and what
 evidence is required before changes are accepted.
 
@@ -28,7 +31,6 @@ The [governance core](docs/governance-core.md) defines permissions and approval
 gates. The [tool guidance](docs/ai-tool-governance.md) explains how to verify that
 the applicable instructions and controls work in the intended environment.
 
-This framework is maintained by [Chathuranga Sudusinghe](https://github.com/chathuranga-sudusinghe).
 The root [AGENTS.md](AGENTS.md) governs work in this repository.
 
 ## Adopt the framework
