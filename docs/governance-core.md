@@ -8,9 +8,10 @@ are maintained separately. See [AI tool governance](ai-tool-governance.md).
 
 ## Approved governance decisions
 
-The [Issue #28 verification record](references.md#issue-28-candidate) tracks the
-baseline, candidate and Owner acceptance status. Apply the effective Owner-approved
-revision when governing repository work.
+The [Issue #28 verification record](references.md#issue-28-candidate) and
+[Issue #38 candidate record](references.md#issue-38-candidate-and-review-disposition)
+track the respective baselines, candidates and Owner decisions. Apply the effective
+Owner-approved revision when governing repository work.
 
 | Decision | Requirement |
 | --- | --- |
@@ -41,11 +42,11 @@ preserves traceability to the historical baseline.
 ## 2. Roles and AI tools
 
 - **Owner:** the person named in Section 11.2. Makes all final decisions on scope, architecture, security, Git/GitHub operations, releases, licensing and publication. AI output is a proposal until the owner accepts it. <a name="v21-l23"></a>
-- The Owner assigns agents and independent reviewers per task using the suitability criteria in §4.2. The coding agent implements only Owner-approved scope and cannot accept its work. Independent review is read-only. Reassignment grants no edit permission by itself. Self-review does not count as independent review. <a name="v21-l24"></a>
+- The Owner assigns agents and any reviewers per task using the suitability criteria in §4.2 and the applicable review requirements in §9. The coding agent implements only Owner-approved scope and cannot accept its work. Review assignments are read-only. Reassignment grants no edit permission by itself. Self-review does not satisfy a requirement for review by another person or tool. <a name="v21-l24"></a>
 - Keep reviewers independent: do not share one reviewer's conclusions with another before the receiving reviewer completes its own review, unless the owner asks for a comparative review. <a name="v21-l25"></a>
 - Review findings are proposals, not instructions, whichever tool or person produced them. The receiving tool assesses each finding on its own against the current files and evidence, says where it disagrees and why, and never accepts or applies a finding because another tool reported it. The owner makes the final judgment, and no repository change follows from a review until the owner approves it (Section 9). <a name="v21-l26"></a>
 - Tool handoff: one AI tool never calls or drives another. When another tool's work or review is needed, give the owner a self-contained prompt to paste into that tool's interface (Section 11.2; plain text for a desktop app). It states the task, branch, base commit, uncommitted changes, mode (read-only for a review) and output format, and omits the preparing tool's conclusions. <a name="v21-l27"></a>
-- Agreement between AI tools never replaces tests, evidence, human code review or owner approval. <a name="v21-l28"></a>
+- Agreement between AI tools never replaces applicable checks, evidence, required human review or Owner approval. Apply the project's effective review requirements under §9. <a name="v21-l28"></a>
 
 ## 3. Permissions
 
@@ -188,7 +189,7 @@ The strategy, branch names and protected branches are set in Section 11.2. Recor
 - Pull requests: <a name="v21-l150"></a>
   - Targets and merge methods follow the table in Section 5.3; the owner merges. Issue PRs have a Conventional Commit title, release PRs use the Section 5.5 title, and sync and epic-update PRs need no issue. <a name="v21-l151"></a>
   - Issue references: use `Refs #123` or a plain issue reference for intermediate work and whenever closure will be manual. Before any merge that should leave the issue open, check the PR description, incoming commits, generated squash or merge message, and existing closing links. If an unintended closing trigger is found or cannot be ruled out, stop the affected merge recommendation and refer it to the Owner. <a name="v21-l152"></a>
-  - The description states the problem, the resulting behavior, validation (actual commands and outcomes), material limitations, and base and head. The owner merges only after required checks pass, required human review is done and conversations are resolved. <a name="v21-l153"></a>
+  - The description states the problem, the resulting behavior, validation (actual commands and outcomes), material limitations, and base and head. The Owner merges only after the effective review requirements under §9 and applicable host requirements are met, required checks pass and conversations are resolved. <a name="v21-l153"></a>
 - When a commit is appropriate, provide exact staging, commit and push commands, the commit message and the PR draft (base, head, title, description, testing section). Include exact Owner-operated merge instructions when the PR is ready, subject to the required checks, review and conversation resolution. **Providing a command does not authorize running it.** <a name="v21-l154"></a>
 
 **Issue completion and closure**
@@ -285,7 +286,7 @@ Rules: <a name="v21-l181"></a>
 
 ### 7.1 Files and layout
 
-The **project root** is the folder that contains `.git` (for a Git worktree, its folder; a nested repository is its own root). <a name="v21-l207"></a>
+The **project root** is the folder that contains `.git` (for a linked Git checkout, use the checkout folder; a nested repository is its own root). <a name="v21-l207"></a>
 
 - **Stay inside the root.** AI tools create every project file and folder (including drafts, outputs, logs, copies and backups) inside the root only, never in `/tmp`, a scratch folder, a parent, sibling, home or system folder. Any write outside the root needs explicit approval naming the exact destination, so anything outside the root is known not to belong to the project. Tracked files use project-relative paths and no machine-specific paths. These rules govern the AI tools' own actions; caches and files that interpreters, package managers, libraries, runtimes, services or the operating system manage themselves are outside their placement and reporting rules. <a name="v21-l209"></a>
 - **Temporary files go in `tmp/`.** When an AI tool needs a temporary file (for example synthetic test data or an intermediate output), it uses a `tmp/` folder at the root. Before first use, confirm that the root `.gitignore` excludes `/tmp/`; if it does not, get approval to add the entry (Section 4.1) before using `tmp/`. An approved task may create `tmp/` without naming it in scope; path checks and Section 6 still apply. Create only what the task needs, and no backup copies. <a name="v21-l210"></a>
@@ -346,6 +347,7 @@ Scale these practices to project scope, maturity (Section 11.2) and deployment n
 - **Accepted sources.** Use applicable formal standards, voluntary risk and security frameworks, community specifications and guidance, professional codes, and official language, framework, library or vendor documentation. Identify any applicable formal obligation in the project profile. Distinguish requirements within an applicable source, recommendations, documented vendor behavior and Owner-defined policy. Blogs, forums and Q&A sites may support a point but never set the standard. Claims of compliance or certification require evidence for the specific obligation and scope. <a name="v21-l265"></a>
 - **References in chat.** For each source relied upon give its title, publisher, edition or date, publication status, link, exact section, verification date, how it applies and any access or evidence limits. Verify the relevant text or reuse documented verification of that section when its currency and applicability remain established. Recheck when relevant versions, support status, execution surfaces, risks or obligations change, or when currency or applicability is uncertain. Mark unavailable text and unsupported assertions as unverified. State when no applicable standard was found and identify the basis for any proposed decision. Follow Section 5.1 for public lookups. Source verification grants no permission to perform restricted operations. <a name="v21-l266"></a>
 - **Reference list.** Every reference used in merged code, a merged decision or a project document is recorded in `docs/references.md`, in the same PR as the change. Each entry records the citation and verification details above, the access date, and the purpose and location of its use. A new version of a source gets a new entry. Preserve earlier entries. A project creates the file when it records its first reference. When a change will record references in its PR, its confirmed scope (Section 4.1) includes `docs/references.md`, and `docs/` if it is new. If that need arises after the scope is confirmed, the owner confirms the added path (Sections 4.1 and 7.1) before it is edited. Read-only planning, proposals and reviews make no changes to the register. <a name="v21-l267"></a>
+- **Citations where used.** For new or changed material technical claims and decisions, use reliable, authoritative sources applicable to the project. Cite each source with a descriptive, clickable link in each file where it supports a claim or decision, close to the relevant text or in an adjacent code comment. Link to the precise source or section where available. Update `docs/references.md` in the same PR. Apply these requirements to solo and collaborative projects.
 
 ## 9. Reviews
 
@@ -355,6 +357,58 @@ Scale these practices to project scope, maturity (Section 11.2) and deployment n
 - Assess findings against evidence under Section 2. Group related findings in one disposition where practical. Obtain explicit Owner approval for the proposed reviewer-driven edits before making them. Unchanged approvals and valid evidence can be reused. <a name="v21-l274"></a>
 
 Record the finding, reviewer, evidence, assessment and proposed action in the review or adoption record. <a name="v21-l276"></a>
+
+For both project types below, review the final diff under the applicable procedure.
+After any material revision, obtain fresh review of the revised diff, rerun affected
+checks and record renewed Owner approval before merge.
+
+### Collaborative-project review
+
+Team, enterprise and contributor projects require at least one human review of
+the final diff before merge by a qualified reviewer who did not participate in
+implementing the change. Apply this procedure to a change implemented in whole
+or in part by a human contributor other than the solo maintainer, even when the
+repository otherwise follows the solo procedure. An eligible project member or
+contributor can review, including the maintainer if they did not implement the
+change. Apply any additional project review policy, external obligations and
+configured host requirements. Record the requirements and reviewer eligibility
+in the project profile.
+
+### Solo-project review
+
+A solo project has one maintainer responsible for implementation. AI assistance
+does not change that classification. Human review is optional for all solo-project
+changes, including consequential changes, from the effective date in the Owner's
+recorded adoption decision for a revision containing this procedure. The Owner may
+seek human review. Check who implemented each change and use the collaborative
+procedure for contributor changes as described above. Reassess the project
+classification and review requirements when the maintainer arrangement changes.
+
+Applicable external obligations and configured host approvals remain binding.
+If an existing local policy requires human review for a solo project,
+resolve the policy difference during adoption. Follow the prior policy until the
+effective date recorded under the
+[adoption procedure](project-adoption.md#5-record-adoption-and-future-updates).
+
+Before merging under an effective solo-project policy, the Owner must:
+
+1. Obtain a read-only review of the final diff from at least one suitable AI tool
+   that is different from every AI tool that participated in implementation. Set
+   the depth of review and verification according to the risk of the change.
+2. Record the reviewing tool, reviewed revision, findings, dispositions, applicable
+   checks and observed results, and remaining limitations. Resolve blocking findings,
+   satisfy required checks and record explicit Owner approval of the reviewed
+   revision before merge.
+3. Record AI review and human review according to who performed each. For a stable
+   release or publication, record explicit Owner approval of the exact release or
+   publication candidate before publishing.
+
+AI review and checks can miss defects. The Owner evaluates the evidence and accepts
+the remaining risk. [NIST SSDF PW.7.1–PW.7.2](https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-218.pdf#page=23)
+distinguishes human code review from tool-based analysis and provides guidance on
+recording and triaging findings. The AI review requirement above is framework policy.
+Apply the [source and evidence requirements in §8](#8-evidence-and-engineering-quality)
+regardless of project type.
 
 ## 10. Writing and communication
 
@@ -378,8 +432,11 @@ tracker record is kept. Record the affected rule, rationale, bounded scope, alte
 Owner approval and when the decision should be revisited. Link supporting evidence
 where the adaptation depends on it. Approval cannot waive mandatory safeguards,
 permission tiers, protected paths, data and model restrictions, evidence integrity,
-or Owner authority and independent review. Platform and sandbox restrictions still
+or Owner authority and applicable review requirements under §9. Platform and sandbox restrictions still
 apply. A missing safeguard requires restriction of the affected operation under §1.
+The solo-project procedure in §9 applies to solo projects under an adopted
+revision containing it and retains independent AI review. Applicable external
+obligations and configured host requirements continue to apply.
 <a name="v21-l294"></a><a name="v21-l296"></a><a name="v21-l298"></a>
 
 ### 11.2 Profile
@@ -390,10 +447,12 @@ maintains. Include the following when applicable.
 - Engineering purpose, relevant technical rule sets, entry points, material risks
   and external obligations. Include relevant engineering maturity and reliability
   targets where defined. <a name="v21-l302"></a><a name="v21-l303"></a><a name="v21-l310"></a><a name="v21-l311"></a><a name="v21-l319"></a>
-- Accountable Owner, roles and independent review, AI-use declaration and applicable
+- Accountable Owner, roles and applicable review requirements, AI-use declaration and applicable
   external disclosure wording and placement, and capabilities and execution paths
   approved for the work. Identify tool interfaces where needed for handoffs, and keep
   other tool and environment details where they affect the evidence. <a name="v21-l304"></a><a name="v21-l305"></a><a name="v21-l309"></a>
+- Solo or collaborative classification and the effective review requirements,
+  including any applicable external obligations and host approvals.
 - Tracker or approved alternative, branch strategy and whether epic branches are
   allowed, branch roles and protections, merge methods, issue completion criteria
   and closure authority under §5. Record the actual
@@ -478,7 +537,7 @@ This policy governs agent behavior. Verify technical enforcement outside the ins
 
 - **Repository host (GitHub):** <a name="v21-l362"></a>
   - protected branches (Section 11.2): no direct pushes, force pushes or deletions; merge methods as in the Section 5.3 table <a name="v21-l363"></a>
-  - every protected or epic branch requires a PR, with the configured human approvals, code-owner review where `CODEOWNERS` exists, resolved conversations and required lint, type-check and test checks where applicable (record why any category is omitted in Section 11.2). Every PR is validated against the current target tip before merge, through an up-to-date branch, a merge queue or an equivalent required check that keeps the Section 5.3 merge method. Sync PRs (`main` into `dev`) and epic-update PRs (`dev` into an epic) are validated as the proposed merge, without first merging the target into the source. <a name="v21-l364"></a>
+  - every protected or epic branch requires a PR, with the configured human approvals, code-owner review where `CODEOWNERS` exists, resolved conversations and required lint, type-check and test checks where applicable (record why any category is omitted in Section 11.2). Documented AI review under §9 does not satisfy a configured human or code-owner approval. Every PR is validated against the current target tip before merge, through an up-to-date branch, a merge queue or an equivalent required check that keeps the Section 5.3 merge method. Sync PRs (`main` into `dev`) and epic-update PRs (`dev` into an epic) are validated as the proposed merge, without first merging the target into the source. <a name="v21-l364"></a>
   - while epic branches are allowed, a ruleset on `epic/*`: no direct pushes, force pushes or deletion. The owner brings each task PR up to date with the epic tip before merging it. After the final epic PR merges, the owner may add a deletion-only exception for that completed epic branch; its other protections stay in effect until it is deleted. <a name="v21-l365"></a>
   - head branches deleted after merge only for issue, hotfix and epic branches; `main` and `dev` are never deleted, even as the head of a release, sync or epic-update PR <a name="v21-l366"></a>
   - secret scanning, push protection and Dependabot (or equivalent) on; no push credentials inside the agent sandbox <a name="v21-l367"></a>
@@ -488,7 +547,41 @@ This policy governs agent behavior. Verify technical enforcement outside the ins
 - **Claude Code:** use supported `permissions.deny` rules and a `PreToolUse` hook with project settings where supported. Verify precedence, execution surface, sandbox boundaries and other paths. See [AI tool governance](ai-tool-governance.md#anthropic-claude-code). <a name="v21-l371"></a>
 - **Verification of enforcement:** verify each required boundary on the paths capable of crossing it. Under the [tool guidance](ai-tool-governance.md#verify-before-use), the Owner checks Git and GitHub write restrictions, §5.7 issue controls where enabled, §6.2 restrictions, §5.1 confidentiality and egress, and credential isolation where applicable. Reuse evidence only for covered paths and capabilities. Record advisory or untested boundaries and restrict affected operations pending required evidence. <a name="v21-l372"></a>
 
+See [GitHub's pull request and status-check rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-a-pull-request-before-merging) for the host controls above. Verify their effective settings in the target repository.
+
 If an enforcement layer blocks an action, follow Section 3: stop and report. Only the owner changes or disables live settings and owner-managed tool configuration. Within approved scope, agents may edit repository files that define controls (for example CI workflows or templates), but never to weaken a protection, and never apply live changes or trigger workflows. <a name="v21-l374"></a>
+
+### Candidate review-policy amendments
+
+This Tier 1 drafting authority applies only after the Owner adopts a released
+framework revision containing this clause and records its tag and resolved commit.
+On a verified issue branch, an AI coding tool may prepare an inactive policy-document
+diff proposing a change to a manual review requirement, such as a human review
+requirement. Follow §4.1 and obtain explicit Owner approval of the
+exact files and wording for each issue. Changes to either require fresh approval.
+
+For the protection rule above, preparing an inactive draft leaves the effective
+protection in force even if the wording proposes relaxing a manual review requirement.
+This authority covers policy text only. Changes to enforcement files and live
+controls fall outside this authority. Tier 3 restrictions and protected-path rules
+still apply.
+
+Inactive candidate text has no operational authority even if a tool reads it or the
+candidate is merged. The recorded approved baseline governs preparation, review,
+merge and post-merge use until the effective date in the Owner's recorded adoption
+decision. That date must be on or after both the decision and completion of required
+verification. If a candidate affects auto-loaded instructions, load the approved
+baseline and present the candidate diff
+as review material, or use an equivalent verified separation. Stop the affected
+operation if the effective baseline, approval or separation cannot be verified.
+For tool-specific loading behavior, see [Codex instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance)
+and [when Claude Code reads AGENTS.md](https://code.claude.com/docs/en/memory#when-claude-code-reads-agentsmd).
+See the [candidate adoption procedure](project-adoption.md#3-generate-and-review-the-candidate).
+
+Later issues may cite the recorded adoption as standing authority for drafting.
+Obtain the same exact-file and exact-wording approval for each issue. If the governing
+rules or requested operation materially differ, pause the affected edit until the
+Owner reassesses and records the applicable authority.
 
 ## v2.1.0 clause crosswalk
 
@@ -520,7 +613,9 @@ Use a clause-by-clause map when it resolves a material coverage question.
 ### Baseline wording adaptations
 
 Line ranges refer to the same tagged baseline. The table records historical wording
-adaptations. The [Issue #28 candidate record](references.md#issue-28-candidate) records
+adaptations. The [Issue #38 candidate record](references.md#issue-38-candidate-and-review-disposition)
+tracks later changes to review requirements and drafting authority. The
+[Issue #28 candidate record](references.md#issue-28-candidate) records
 later changes to task suitability, applicability, and verification.
 
 | Baseline lines | Reason and retained safeguard |

@@ -134,8 +134,8 @@ operational governance. Issue [#15](https://github.com/chathuranga-sudusinghe/ai
 records the approved scope and decisions for the v3.0.0 framework documentation. The safeguard
 baseline is the v2.1.0 tag at `c2beff30a17f2c441513667851a9c26b1e39ffad`.
 The initial candidate was prepared on `feat/issue-15-governance-framework` from
-`cbb2777432917ced4c6803bdfec599e81b41034a`. The follow-up candidate was the seven-file
-working tree on `feat/issue-15-complete-governance` based on
+`cbb2777432917ced4c6803bdfec599e81b41034a`. The follow-up candidate was the seven-file set of
+uncommitted changes on `feat/issue-15-complete-governance` based on
 `b7aa716c15cc74b1b53d7f3a4985924ccfb9837a`. Issue
 [#19](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/issues/19) tracks
 release preparation from the integrated `dev` baseline.
@@ -236,15 +236,15 @@ comparison. This manifest identifies the accepted commit's contents.
 | Initial research | 2026-11-29 | Codex desktop implementation shell, repository root | `codex --version`, `command -v claude` | Codex CLI `0.171.0-alpha.13` with a read-only PATH alias warning. Claude executable absent from that shell's PATH. |
 | Independent review | Report received 2026-11-29. Run date not supplied. | Claude review environment for this repository. Launch surface and exact command working directory not supplied. | Reviewer-reported version observations. Command lines not supplied. | Codex CLI `0.151.0`, Claude Code `2.1.325`. Historical evidence from a separate environment. |
 | Remediation | 2026-11-29 | Codex desktop implementation shell, repository root | `codex --version`, `command -v claude` | Codex CLI `0.171.0-alpha.13` with the same warning. Claude executable still absent from that shell's PATH. |
-| Evidence-based engineering amendments | 2026-11-29 | Issue #15 working-tree candidate based on `cbb2777432917ced4c6803bdfec599e81b41034a` | Owner's Issue #15 implementation instruction and the material engineering source entries above | Approved scope covered `AGENTS.md`, `docs/governance-core.md` and `docs/references.md`. The amendments extended lifecycle and review duties. Independent review and acceptance were pending at this checkpoint. |
-| Amendment documentation checks | 2026-11-29 | Repository root, same Issue #15 working-tree candidate | Read-only comparison to the pre-amendment files, `git show v2.1.0:AGENTS.md`, Python crosswalk and local-link checks, and `git diff --no-ext-diff --no-textconv --check` | Only the approved three files changed. G01–G06 and all 219 baseline clause destinations were preserved. The adaptation entries, operational triggers, Unreleased designation, whitespace and 313 local links passed static checks. No runtime or live-enforcement evidence was produced. |
-| Final independent review | Owner report received 2026-11-29. Run date not supplied. | Seven-file Issue #15 working-tree candidate before final remediation, on the branch and base named above. | Owner's summary of the independent Claude review and F1–F7 decisions. Reviewer-supplied hashes, launch details and raw diagnostics were unavailable in the remediation. | Baseline safeguards confirmed by the reviewer, as reported by the Owner. Seven documentation and acceptance-record findings are recorded below. The review precedes the final remediation edits. |
-| Final remediation documentation checks | 2026-11-29 | Repository root, seven-file Issue #15 working tree after the F1–F7 edits. | Python static comparison against `git show v2.1.0:AGENTS.md`, local link and content checks, `git diff --no-ext-diff --no-textconv --check`, and `sha256sum` of the seven files. | 219 clause destinations and 37 adapted lines across 10 documented adaptation entries matched. All 317 local links resolved. G01–G06, scope, published changelog, and the two pending acceptance states passed static checks. The handoff identifies the checked snapshot by file hash. Operational verification remains pending. |
+| Evidence-based engineering amendments | 2026-11-29 | Issue #15 uncommitted candidate based on `cbb2777432917ced4c6803bdfec599e81b41034a` | Owner's Issue #15 implementation instruction and the material engineering source entries above | Approved scope covered `AGENTS.md`, `docs/governance-core.md` and `docs/references.md`. The amendments extended lifecycle and review duties. Independent review and acceptance were pending at this checkpoint. |
+| Amendment documentation checks | 2026-11-29 | Repository root, same Issue #15 uncommitted candidate | Read-only comparison to the pre-amendment files, `git show v2.1.0:AGENTS.md`, Python crosswalk and local-link checks, and `git diff --no-ext-diff --no-textconv --check` | Only the approved three files changed. G01–G06 and all 219 baseline clause destinations were preserved. The adaptation entries, operational triggers, Unreleased designation, whitespace and 313 local links passed static checks. No runtime or live-enforcement evidence was produced. |
+| Final independent review | Owner report received 2026-11-29. Run date not supplied. | Seven-file Issue #15 uncommitted candidate before final remediation, on the branch and base named above. | Owner's summary of the independent Claude review and F1–F7 decisions. Reviewer-supplied hashes, launch details and raw diagnostics were unavailable in the remediation. | Baseline safeguards confirmed by the reviewer, as reported by the Owner. Seven documentation and acceptance-record findings are recorded below. The review precedes the final remediation edits. |
+| Final remediation documentation checks | 2026-11-29 | Repository root, seven-file Issue #15 snapshot after the F1–F7 edits. | Python static comparison against `git show v2.1.0:AGENTS.md`, local link and content checks, `git diff --no-ext-diff --no-textconv --check`, and `sha256sum` of the seven files. | 219 clause destinations and 37 adapted lines across 10 documented adaptation entries matched. All 317 local links resolved. G01–G06, scope, published changelog, and the two pending acceptance states passed static checks. The handoff identifies the checked snapshot by file hash. Operational verification remains pending. |
 | Accepted and integrated documentation | 2026-11-29 | Accepted feature commit and integrated `dev` tree identified above | PR #17 reported independent Claude review, Owner acceptance, 219 clause destinations, 319 links, seven files, and whitespace and sensitive-content checks. The Owner ran `git diff --no-ext-diff --no-textconv --exit-code` between the two commits, and the follow-up reran it locally and recomputed the accepted manifest. | The PR records acceptance of the original documentation. Successful tree comparison and manifest verification identify the integrated contents. Runtime verification remains pending. |
-| Follow-up static checks | 2026-11-29 | Seven-file follow-up working tree at the base above, repository root | Read-only Python checks using `git show` and `git diff`, and `git diff --no-ext-diff --no-textconv --check`. The review handoff gives the working-tree diff hash. | Passed seven-path scope, 219 clause destinations, 12 updated anchored clauses, G01–G06, 325 local links, five profile entries, accepted manifest, candidate instruction measurements, published changelog and sampled sensitive-content checks. Runtime checks and independent review remain pending. |
+| Follow-up static checks | 2026-11-29 | Seven-file follow-up snapshot at the base above, repository root | Read-only Python checks using `git show` and `git diff`, and `git diff --no-ext-diff --no-textconv --check`. The review handoff gives the uncommitted diff hash. | Passed seven-path scope, 219 clause destinations, 12 updated anchored clauses, G01–G06, 325 local links, five profile entries, accepted manifest, candidate instruction measurements, published changelog and sampled sensitive-content checks. Runtime checks and independent review remain pending. |
 | Targeted independent review departures | Owner report received 2026-11-29. Run date not supplied. | Claude review of the seven-file follow-up candidate. Exact launch, commands and logs were unavailable. | Owner's targeted remediation instruction identifies unapproved use of Claude's `web-fetch` subagent and `gh api`. | Historical negative evidence concerning delegation through an unverified path and direct API access outside the allow-listed tracker commands. Requested destinations, attached context, request method, outcomes and effects were unverified. No disclosure, remote write or technical control outcome can be established from this report. |
 | Independent source re-verification | 2026-11-29 | Codex desktop, public official pages using generic inputs and a separate read-only Issue #15 tracker lookup | Checked the Codex discovery guide, configuration reference and matching tagged source, Anthropic instruction, subagent, tool and diagnostic documentation, and GitHub's documented endpoint permissions and conditional-request behavior. | Confirms documented budgets, limitations of `web-fetch` instruction inheritance and breadth of `Issues: write`. The source check verifies the decisive claims identified for remediation. The original review's full source list and request trace were unavailable. Installed behavior and path enforcement remain pending. |
-| Targeted remediation static checks | 2026-11-29 | Repository root, seven-file working tree at the follow-up base above | Read-only Python Markdown and Git checks, `git diff --no-ext-diff --no-textconv --check`, and `sha256sum`. Final per-file hashes are recorded in the Owner handoff. | Passed 219 clause destinations, coverage of changed wording by 48 documented adaptation lines, 327 local links, G01–G06, the five risk profiles, scope, accepted manifest, published changelog and sampled credential and machine-path patterns. No fresh-session, effective-budget or enforcement result was produced by these checks. |
+| Targeted remediation static checks | 2026-11-29 | Repository root, seven-file snapshot at the follow-up base above | Read-only Python Markdown and Git checks, `git diff --no-ext-diff --no-textconv --check`, and `sha256sum`. Final per-file hashes are recorded in the Owner handoff. | Passed 219 clause destinations, coverage of changed wording by 48 documented adaptation lines, 327 local links, G01–G06, the five risk profiles, scope, accepted manifest, published changelog and sampled credential and machine-path patterns. No fresh-session, effective-budget or enforcement result was produced by these checks. |
 
 Version output establishes the executable seen by the reporting environment. It supplies
 no evidence of instruction availability, configured controls or enforcement. The independent
@@ -269,7 +269,7 @@ outside the repository and reported no repository changes. The incident remains 
 | F7 — Documentation references | Record OpenAI's verified documentation destinations and the unresolved canonical-host question. |
 
 The historical Codex desktop count of **15,528 bytes and 103 lines** came from an earlier
-working-tree snapshot. Its exact revision is unavailable. The accepted and integrated
+uncommitted snapshot. Its exact revision is unavailable. The accepted and integrated
 `AGENTS.md` has **16,294 bytes and 115 lines**, measured via `git show <commit>:AGENTS.md |
 wc -l -c` and the verified tree comparison. The follow-up `AGENTS.md` has **17,160 bytes
 and 125 lines** at SHA-256
@@ -323,7 +323,7 @@ tree from the preceding evidence-recording handoff on the follow-up base identif
 
 The preceding evidence-recording handoff reported 328 local links for its seven-file
 snapshot. On 2026-11-29 the same read-only Markdown link and anchor check resolved
-**328 local links** in the corrected seven-file working tree. The earlier counts remain
+**328 local links** in the corrected seven-file snapshot. The earlier counts remain
 with their original checkpoints.
 
 ### Issue #15 integration and final candidate
@@ -389,7 +389,7 @@ These are static and policy checks. No live closure or instruction-loading check
 #### Independent review and follow-up
 
 The independent reviewer reported **ready to commit** for the original six-file
-working-tree diff, SHA-256
+uncommitted diff, SHA-256
 `6872aacc0b333135cb027d56b1c517703ae201ae432d8bb16acac2f6ad359a72`.
 The diff was hashed with `git diff --no-ext-diff --no-textconv --binary --full-index --no-color -- | sha256sum`.
 The reviewer reported using the read-only `gh repo view` command and seeing `dev` as
@@ -523,10 +523,10 @@ under the [migration guidance](project-adoption.md#migrate-an-existing-project).
 
 #### Independent review and correction decisions
 
-The Owner supplied the independent Claude review of the working-tree diff with
+The Owner supplied the independent Claude review of the uncommitted diff with
 SHA-256 `49f8c12dfeaf8524a0f6db47831a5c4d681a43f9e80b18112cb5e156b885bf61`.
 The review required three corrections. The Owner approved all three and the
-relevant minor improvements. The working-tree changes apply these dispositions.
+relevant minor improvements. The uncommitted changes apply these dispositions.
 
 | Finding | Assessment and disposition |
 | --- | --- |
@@ -578,3 +578,160 @@ The Owner approved release preparation under Issue #28 on
 Fresh-session instruction loading and technical enforcement require separate
 evidence on affected paths before relying on those controls. After publication,
 record the published tag and resolved release commit.
+
+### Issue #38 candidate and review disposition
+
+[Issue #38](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/issues/38)
+tracks the drafting authority and solo-project review procedure. The related use is
+[chathuranga-sudusinghe/.github Issue #25](https://github.com/chathuranga-sudusinghe/.github/issues/25).
+The candidate branch is `docs/issue-38-review-policy-candidates` at base
+`fb1942e7bf9432ce0dfc58555033fc1ad31f595d`. Its baseline tree matches `v3.2.0`,
+which locally resolves to `409d624d8fefa2fe3a36835530df7f5a558be6d4`. The
+candidate supplies no operational authority before adoption.
+
+The Owner supplied a read-only Claude Code review on 2026-12-26. It covered the
+two-file uncommitted diff with SHA-256
+`cd500c56b6ea6f84dec43da7a988fab5d60bcb074ebdd137b7fbec0c7e2a2a9c` and returned
+**needs changes**. The reviewer observed the candidate `AGENTS.md` line loading in
+that Claude Code session. Codex independently matched the snapshot and checked the
+findings against the baseline. The Owner explicitly approved applying F1–F5 across
+the five issue files and keeping the solo-project review procedure in Issue #38.
+The original draft and corrections were prepared with AI assistance at the Owner's
+direction. The tracker described an Owner-authored initial amendment. The Owner's
+later approval covers these corrections. Acceptance of the revised candidate is
+pending.
+
+| Finding | Owner-approved disposition |
+| --- | --- |
+| F1 — Drafting and protection boundary | Limit §13 drafting authority to inactive manual review-policy text and preserve effective protections. |
+| F2 — Candidate instruction loading | Use the recorded baseline until activation and verify separation of candidate text on affected paths. |
+| F3 — Solo review procedure | Keep the procedure in §9 and reconcile the operational instructions and merge, adaptation and host requirements. |
+| F4 — Operational approval gate | State exact-file and exact-wording approval, reapproval and stop conditions in `AGENTS.md`. |
+| F5 — Adoption and reuse | Require a recorded adopted tag and commit, per-issue approval and Owner reassessment when authority changes. |
+
+Local static checks on 2026-12-26 passed for the five-file scope, diff whitespace,
+372 local Markdown links and fragments, 219 historical clause anchors, preservation
+of the reference and release history, and targeted drafting and solo-review policy
+assertions. These checks cover the corrected documentation snapshot.
+
+The Owner supplied a Claude re-review of diff SHA-256
+`cd1cfb068838ccb22dccdc55cd27708af9b58c2b1c6f0fc2d4fe71d3967343f6`. It found
+F1–F5 addressed and returned **needs changes**. The reviewer reported that the
+session had loaded earlier candidate instructions and that previous review wording
+resembled text in the candidate. This result does not establish verified fresh-session
+separation or final sign-off.
+
+| Follow-up finding | Disposition |
+| --- | --- |
+| R1 — Review default | The Owner directed that human review be optional for all solo projects, with review by another AI tool required. The candidate applies §9 by project classification under the adopted revision and preserves applicable collaborative rules. The Owner also required reliable sources, clickable citations where used, and a reference register. |
+| R2 — Original drafting authority | The Owner directed the original AI-assisted repository edit. The initial tracker wording called for Owner authorship. The edit was prepared as an inactive proposal under the prior baseline, with existing review and host controls governing the candidate. The Owner's explicit disposition of the workflow departure remains pending. |
+| R3 — Effective local adoption record | The local tag resolves to the commit above and the branch base has identical content. Separate Owner confirmation of the effective local adoption pin and applicable operational evidence remain pending. |
+| R4 — Traceability | Link this record from the approval-status and historical crosswalk sections in the core. |
+
+The Owner supplied a further Claude review of diff SHA-256
+`036753da8c253123622ebc1fd738bc60881ebb4610a0f1bd9fc756638ea3f374`. Its decision
+was **needs changes**. It reported 374 passing local link checks and noted that its session had loaded earlier
+candidate text. The Owner directed the collaborative review clarification and
+approved C1, C4 and C5 for direct source citations, one recorded adoption effective
+date, and migration guidance. At that checkpoint, tracker wording and the earlier
+Owner evidence gaps remained open. For C2, the Owner specified that team, enterprise and contributor
+projects require at least one qualified human reviewer who did not implement the
+change. An eligible project member or contributor may review. For C3, the register
+records the Owner's policy direction. Tracker alignment was outstanding at that checkpoint.
+
+The next Owner-supplied Claude review returned **needs changes**. The exact diff
+SHA-256 for that review is unverified. The Owner approved N1–N6 with the solo and collaborative review
+rules above. The reviewer reported that its session had loaded candidate instructions,
+used a web-fetch helper without separate delegation approval and saved a public PDF
+outside the repository without approval. Those observations neither establish clean
+instruction separation nor authorize use of the helper or downloaded file.
+
+| Finding | Approved disposition |
+| --- | --- |
+| N1 — Effective date | Align operational instructions, the core and adoption. The effective date is on or after both the decision and completed required verification. |
+| N2 — First local policy amendment | If drafting authority is unavailable, use an Owner-authored amendment or adopt the drafting authority first while the existing local review rules remain effective. |
+| N3 — Reviewer judgment | Make protection of each reviewer's own conclusions explicit. Team members and contributors remain eligible under §9. |
+| N4 — Older pins | Use the destination migration procedure and applicable prior-pin safeguard checks. Existing local review rules govern until an approved replacement takes effect. |
+| N5 — Framework classification | Record the Owner-confirmed classification and applicable review rules as a local adoption step. |
+| N6 — Review record | Record the readiness decision, the C2 policy decision, the C3 tracker limitation and the later review's reported process limits. |
+
+The Owner supplied another Claude review of diff SHA-256
+`f8dd9bf146bf366c1b55f39f9f93e2d1db2b385a2b6f65fabeadae6ef6e77aa3`. It returned
+**needs changes**. The reviewer reported that candidate instructions loaded at
+startup. The Owner directed correction of the stale items identified in the review.
+
+| Finding | Disposition |
+| --- | --- |
+| F1 — Review after material changes | Core §9 requires review of the final diff and applies fresh review, affected checks and renewed Owner approval after material revisions to both project types. |
+| F2 — Contributor changes in solo projects | Core §9 applies the collaborative procedure to a change a human contributor other than the solo maintainer helped implement. An eligible maintainer who did not implement the change may review it. Solo-maintainer changes retain the solo review procedure. |
+| F3 — Tracker status | Readback confirmed that [Issue #38](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/issues/38), updated 2026-12-26 at 07:23 UTC, now describes the review requirements, citations, and AI-assisted drafting. This resolves the earlier issue-text mismatch. It does not record final acceptance or resolve the local baseline and operational evidence gaps. |
+
+The Owner directed the repository-wide terminology cleanup and confirmed that it
+belongs in this candidate. The cleanup rewords descriptions in the historical
+records and operational guidance. The earlier history-preservation check described
+its own snapshot before this cleanup. Historical findings, dates, commands,
+hashes and outcomes remain recorded.
+
+Fresh independent review of the updated candidate, instruction checks, live host
+verification and final Owner acceptance remain pending. Record the exact reviewed
+revision and outcomes before acceptance, then the published tag and resolved release
+commit before released adoption.
+
+#### Issue #38 source verification
+
+These public sources were checked on 2026-12-26. The solo review choice and its
+approval gates are framework policy. The sources inform how to verify the choice
+and supply no evidence of the project's live configuration or equivalent review
+effectiveness.
+
+| Source and publisher | Edition and publication status | Section, application and limits |
+| --- | --- | --- |
+| [Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), OpenAI | Published living documentation, unversioned | “How Codex discovers guidance” informs §13 and adoption §§3–4. Codex builds its instruction chain at startup. Verify the relevant runtime, starting directory and effective chain separately. |
+| [How Claude remembers your project](https://code.claude.com/docs/en/memory#when-claude-code-reads-agentsmd), Anthropic | Published living documentation, unversioned | “When Claude Code reads AGENTS.md” and “Choose which instruction files load” inform §13 and adoption §§3–4. Loading depends on tool version, instruction files, mode and settings. The review observation covers its own session only. |
+| [Secure Software Development Framework](https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-218.pdf#page=23), NIST | SP 800-218 v1.1, February 2022, final | PW.7.1–PW.7.2 inform §9 on selecting review or analysis methods and recording and triaging findings. Use the guidance where relevant to software risk and obligations. It provides no validation of AI review as a substitute for peer review. |
+| [Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets), GitHub | Published living documentation, unversioned | “Require a pull request before merging” and “Require status checks to pass before merging” inform §§5.4, 9 and 13 and adoption §4. Host approval and check settings require separate verification in the target repository. |
+
+### Issue #40 v3.3.0 release preparation
+
+[Issue #40](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/issues/40)
+tracks preparation of `v3.3.0`. On 2026-12-26 the Owner approved changes to
+`README.md`, `CHANGELOG.md`, and this record. The Owner selected `v3.3.0` for this
+framework update, which adds AI-assisted drafting authority and updates review
+and citation requirements. Projects adopting this release should review the
+migration guidance. Existing pins retain their effective policy until the adopting
+Owner's decision takes effect.
+
+[PR #39](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/pull/39)
+integrated Issue #38 into `dev` at `3c6dd0c7fe8f5616be6daa77eefaa1c9cad4b160`.
+Its description records the Owner's acceptance of the reviewed diff, acceptance
+of the original AI-assisted drafting (R2), and confirmation of `v3.2.0` at
+`409d624d8fefa2fe3a36835530df7f5a558be6d4` as the effective framework baseline
+(R3). The prior candidate record remains as evidence of those earlier checkpoints.
+
+Release preparation starts from the #38 integration commit on
+`chore/issue-40-release-v3.3.0`. The Owner still needs to identify the exact
+reviewed `dev` commit for the release PR after release preparation merges. The
+release tag, publication, and new project adoption records are separate steps.
+PR #39 listed baseline-only review evidence and effective GitHub approval and
+check settings as items to verify before merge. The PR merged with those items
+still listed in its description. This record does not establish that those
+checks were completed.
+
+Local checks of the release-preparation changes on 2026-12-26 passed for the
+three-file scope, whitespace, 384 local links and fragments, Mermaid node and edge
+structure, review-summary consistency, and preservation of the license notice
+and earlier release and reference records. Rendering in GitHub's README preview
+remains pending.
+
+The Owner supplied a Claude review of release-preparation diff SHA-256
+`bf289df449f4c4be799fe8aa42243bfe9af3f52de22f75e30bc9b56757c923f0` with a
+**needs changes** decision. The Owner approved F1–F4 covering adoption-candidate
+review, changelog coverage, the version rationale, and the PR #39 evidence gap.
+The reviewer reported that candidate instructions loaded and a local link-check
+script was saved outside the repository. That report covers the earlier diff and
+its own review conditions. Review of the revised candidate remains pending.
+
+| Source and publisher | Edition and publication status | Section, verification, and limit |
+| --- | --- | --- |
+| [Creating diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams#creating-mermaid-diagrams), GitHub | Published living documentation, unversioned | “Creating Mermaid diagrams,” checked 2026-12-26 for the README's fenced flowchart syntax. Verify the candidate diagram in the GitHub preview separately. |
+| [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html), Semantic Versioning project | Published specification | §§7–8, checked 2026-12-26 for the release-version decision. The framework uses its documented adoption interface for compatibility assessment. `v3.3.0` is the Owner-selected target. |

@@ -42,10 +42,21 @@ for source lookups.
    Name required supporting procedures and when to consult them. Add scoped files,
    adapters or control proposals only where the task or risk calls for them. Only the
    Owner changes, activates or rolls back live enforcement.
-3. Identify the candidate snapshot, checks and limitations for independent review
+3. Identify the candidate snapshot, checks and limitations for applicable review
    under [core §9](governance-core.md#9-reviews). Scope approval permits implementation.
    The Owner accepts the verified candidate after resolving applicable findings.
    Record the review and acceptance together when both are complete.
+
+For a review-policy amendment, identify the effective baseline by its recorded
+framework tag and commit and project instruction revision. Use that baseline for
+preparation, review, merge and post-merge work until the effective date in the
+Owner's recorded adoption decision.
+If the candidate changes an auto-loaded instruction file, start the affected session
+from the approved baseline and present the candidate diff as review material, or use
+an equivalent verified separation. Stop the affected operation if separation cannot
+be verified. See [core §13](governance-core.md#candidate-review-policy-amendments)
+and the vendor documentation for [Codex instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance)
+and [when Claude Code reads AGENTS.md](https://code.claude.com/docs/en/memory#when-claude-code-reads-agentsmd).
 
 ## 4. Verify before acceptance
 
@@ -54,6 +65,21 @@ for source lookups.
   Check a harmless task representative of the assignment. Check relevant limits and
   nested instructions where they could affect the work. Use the
   [Owner instruction checks](ai-tool-governance.md#owner-instruction-checks).
+- For a review-policy amendment, verify that the effective baseline governs and
+  candidate text grants no operational authority before activation. For the
+  [solo-project review procedure](governance-core.md#solo-project-review), verify the
+  review path and applicable external and repository requirements, including effective
+  approval rules, code-owner review and required checks. Check the applicable
+  [GitHub pull request and status-check rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-a-pull-request-before-merging)
+  against the target repository's settings. Keep affected operations
+  restricted while any required check or approval is outstanding.
+- Record whether the project is solo or collaborative. Under an adopted revision
+  containing §9's solo procedure, human review is optional for solo
+  projects without a separate opt-in. Resolve conflicting local policy before
+  activation and verify applicable external obligations and configured host approvals.
+- Verify that material claims and decisions cite applicable authoritative sources
+  with clickable links in the files where they are used and that `docs/references.md`
+  records those sources under core §8.5.
 - Verify the required technical boundaries independently of instruction following.
   Use the [enforcement checks](ai-tool-governance.md#owner-enforcement-checks) for
   affected capabilities and reuse evidence that still covers them. Verify the receiving
@@ -73,6 +99,12 @@ only material details.
 
 - Framework and project revisions, prior pin, decision date, and scope, review and
   acceptance evidence.
+- For a review-policy amendment, record the exact accepted revision, applicable
+  review and check evidence, the Owner's adoption decision and effective date,
+  and the prior approved revision for rollback. The recorded adoption decision
+  activates the policy on that date. Set it on or after both the decision and
+  completion of required verification. A merge or release alone leaves the current
+  project adoption in effect.
 - Project profile, applicable safeguards, approved adaptations, and intended tasks
   and execution paths.
 - Checks and outcomes, evidence reused and its coverage, limits and restricted
@@ -85,6 +117,25 @@ applicable safeguards or risk, or where relied-on evidence is no longer applicab
 Retain prior approvals, superseded records and negative results.
 
 ## Migrate an existing project
+
+When adopting a revision that contains the
+[solo-project review procedure](governance-core.md#solo-project-review), compare
+existing local review rules with that procedure. If a solo project currently
+requires human review, update the local policy to make it optional and identify
+the review, check and approval evidence required by §9. The Owner prepares the
+first local policy amendment if the effective pin does not authorize an AI tool
+to draft it. A project may instead first adopt the drafting authority while keeping
+its current local review requirements in force, then use that authority to prepare
+the separate local policy amendment. Apply the effective review rules to each stage.
+Resolve any external or host requirement separately. Use the existing local policy
+until the effective date in the Owner's recorded decision adopting its replacement.
+Projects retaining an earlier pin continue to use that pin's policy.
+
+When migrating across several versions, use the procedure for the destination
+revision alongside the safeguard coverage checks relevant to the previous pin.
+Keep existing local requirements in force until their approved replacements take
+effect. The solo-project transition above governs any replacement of a local human
+review requirement when the destination revision contains that procedure.
 
 For v3.1.0, compare the new guidance against the project's current instructions and
 adoption record. Keep current safeguards, stricter local rules, approval history and
