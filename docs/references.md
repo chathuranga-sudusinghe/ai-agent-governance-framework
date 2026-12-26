@@ -690,3 +690,48 @@ effectiveness.
 | [How Claude remembers your project](https://code.claude.com/docs/en/memory#when-claude-code-reads-agentsmd), Anthropic | Published living documentation, unversioned | “When Claude Code reads AGENTS.md” and “Choose which instruction files load” inform §13 and adoption §§3–4. Loading depends on tool version, instruction files, mode and settings. The review observation covers its own session only. |
 | [Secure Software Development Framework](https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-218.pdf#page=23), NIST | SP 800-218 v1.1, February 2022, final | PW.7.1–PW.7.2 inform §9 on selecting review or analysis methods and recording and triaging findings. Use the guidance where relevant to software risk and obligations. It provides no validation of AI review as a substitute for peer review. |
 | [Available rules for rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets), GitHub | Published living documentation, unversioned | “Require a pull request before merging” and “Require status checks to pass before merging” inform §§5.4, 9 and 13 and adoption §4. Host approval and check settings require separate verification in the target repository. |
+
+### Issue #40 v3.3.0 release preparation
+
+[Issue #40](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/issues/40)
+tracks preparation of `v3.3.0`. On 2026-12-26 the Owner approved changes to
+`README.md`, `CHANGELOG.md`, and this record. The Owner selected `v3.3.0` for this
+framework update, which adds AI-assisted drafting authority and updates review
+and citation requirements. Projects adopting this release should review the
+migration guidance. Existing pins retain their effective policy until the adopting
+Owner's decision takes effect.
+
+[PR #39](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/pull/39)
+integrated Issue #38 into `dev` at `3c6dd0c7fe8f5616be6daa77eefaa1c9cad4b160`.
+Its description records the Owner's acceptance of the reviewed diff, acceptance
+of the original AI-assisted drafting (R2), and confirmation of `v3.2.0` at
+`409d624d8fefa2fe3a36835530df7f5a558be6d4` as the effective framework baseline
+(R3). The prior candidate record remains as evidence of those earlier checkpoints.
+
+Release preparation starts from the #38 integration commit on
+`chore/issue-40-release-v3.3.0`. The Owner still needs to identify the exact
+reviewed `dev` commit for the release PR after release preparation merges. The
+release tag, publication, and new project adoption records are separate steps.
+PR #39 listed baseline-only review evidence and effective GitHub approval and
+check settings as items to verify before merge. The PR merged with those items
+still listed in its description. This record does not establish that those
+checks were completed.
+
+Local checks of the release-preparation changes on 2026-12-26 passed for the
+three-file scope, whitespace, 384 local links and fragments, Mermaid node and edge
+structure, review-summary consistency, and preservation of the license notice
+and earlier release and reference records. Rendering in GitHub's README preview
+remains pending.
+
+The Owner supplied a Claude review of release-preparation diff SHA-256
+`bf289df449f4c4be799fe8aa42243bfe9af3f52de22f75e30bc9b56757c923f0` with a
+**needs changes** decision. The Owner approved F1–F4 covering adoption-candidate
+review, changelog coverage, the version rationale, and the PR #39 evidence gap.
+The reviewer reported that candidate instructions loaded and a local link-check
+script was saved outside the repository. That report covers the earlier diff and
+its own review conditions. Review of the revised candidate remains pending.
+
+| Source and publisher | Edition and publication status | Section, verification, and limit |
+| --- | --- | --- |
+| [Creating diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams#creating-mermaid-diagrams), GitHub | Published living documentation, unversioned | “Creating Mermaid diagrams,” checked 2026-12-26 for the README's fenced flowchart syntax. Verify the candidate diagram in the GitHub preview separately. |
+| [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html), Semantic Versioning project | Published specification | §§7–8, checked 2026-12-26 for the release-version decision. The framework uses its documented adoption interface for compatibility assessment. `v3.3.0` is the Owner-selected target. |
