@@ -4,6 +4,20 @@ Versions follow [Semantic Versioning](https://semver.org/). Each release is tagg
 
 ## Unreleased
 
+Target release: `v3.4.0`.
+
+### Changed
+
+- Clarify how project documentation presents human-led decisions, verified outcomes,
+  and AI assistance, with verification details where readers need to reproduce or audit a result.
+- When generating or updating a project `AGENTS.md`, carry forward all applicable
+  framework rules and verify their coverage. Include the writing rule in the project
+  file by default and recognize approved adaptations during verification.
+- Clarify how agents consult supporting procedures at the recorded framework commit,
+  including how to verify a readable local copy.
+- Document the v3.4.0 adoption checks and reuse of applicable project records
+  and verification evidence during an upgrade.
+
 ## v3.3.0
 
 This release updates review requirements for projects that adopt it. Projects
