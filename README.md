@@ -8,11 +8,10 @@ A governance framework for human-led, AI-assisted engineering. Maintained by
 Define what AI tools may do in a project, who approves their work, and what
 evidence is required before changes are accepted.
 
-> **Release status:** This guide describes `v3.3.0`. Until it is published,
-> `v3.2.0` is the release baseline for these changes. See the
+> Choose a version from the
 > [published releases](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/releases)
-> for availability. Projects follow their recorded revision until their Owner
-> adopts a replacement and its effective date arrives.
+> and use the documentation at that release tag. Projects follow their recorded
+> revision until their Owner adopts a replacement and its effective date arrives.
 
 ## Contents
 
