@@ -811,3 +811,36 @@ Fresh independent review, Owner acceptance and verification of the exact release
 candidate remain pending. The local `v3.3.0` tag resolves to
 `a38ceee57d0f743cd92b96d56c3bad8b0152cc07`. Confirm the repository's effective
 adoption pin separately before relying on version-specific review requirements.
+
+#### Issue #44 integration and v3.4.0 release preparation
+
+[PR #45](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/pull/45)
+integrated Issue #44 into `dev` at
+`e7fb92c238f52e75837ca8927db518b7e8cbcc5e` on 2026-12-28. GitHub reported
+head `3b998d3e48d46ff07fd22cabbfe5b351742df508` and merge time
+`2026-12-28T06:16:27Z`. The Owner approved the governance snapshot with
+combined diff SHA-256
+`a33f1a9db1584429eabfc1ff0d44592b9b7ba76e50fd7be3b1bd0a7b393cd777`
+for integration. Claude reported that snapshot ready and compatible with a
+minor release. Claude separately reported the README follow-up ready at diff
+SHA-256 `fd3de68525d3da7f21a636a52eeaeb921121a40103dd6a83ac6f7aeda58013c2`.
+Those reviews cover the corresponding Issue #44 changes.
+
+On 2026-12-28 the Owner approved changes to `CHANGELOG.md` and this record
+on `chore/issue-44-release-v3.4.0`. The branch starts at the integrated
+`dev` commit above. The changelog groups the integrated changes under
+`v3.4.0`. The published history remains intact.
+
+Local checks on 2026-12-28 passed for whitespace
+(`git diff --no-ext-diff --no-textconv --check HEAD`) and for the two-file
+scope, changelog promotion, preservation of earlier records, integration
+evidence, and 35 local links and fragments. These checks cover the local
+release-preparation diff based on the integration commit above.
+
+Release preparation requires review and Owner acceptance of this diff.
+Before publication, verify the exact release candidate against `v3.3.0`,
+including applicable host requirements and the create and update adoption
+paths. Confirm remote tag availability and record Owner approval of the
+exact candidate. Publication, the final `main` commit, the tag, and any
+project adoption decisions remain separate steps. Keep Issue #44 open
+until publication is verified.
