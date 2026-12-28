@@ -844,3 +844,33 @@ paths. Confirm remote tag availability and record Owner approval of the
 exact candidate. Publication, the final `main` commit, the tag, and any
 project adoption decisions remain separate steps. Keep Issue #44 open
 until publication is verified.
+
+#### Issue #44 instruction placement follow-up
+
+The full release review of `dev` at
+`c7e3be920dc742b875c01c481cea39477907f37e` identified F1. The adoption wording
+could require projects to relocate mandatory safeguards, permission gates and
+stop conditions from an already verified operational instruction file to
+`AGENTS.md`.
+
+The Owner approved a follow-up on `docs/issue-44-preserve-instruction-placement`.
+The adoption procedure now requires these rules to appear directly in the
+instruction files governing each affected path. Existing projects may retain
+verified direct placement within the effective operational instruction chain.
+The changelog reflects that distinction. The human-led documentation rule
+remains the default in the project `AGENTS.md` on creation and update, and all
+applicable rules remain subject to coverage verification.
+
+Claude reported both wording findings resolved for the two-file diff against
+`c7e3be920dc742b875c01c481cea39477907f37e`, scoped to `CHANGELOG.md` and
+`docs/project-adoption.md`, with SHA-256
+`90f814602056b7c210d47e2179d17f2c3fc39b4b2fc0d420d5ca82a18b0cdbc1`.
+The verdicts were **ready** for the F1 follow-up and **fits** for v3.4.0
+minor-release compatibility with the fix. Claude reported that the session
+loaded the project's candidate `AGENTS.md`. The verdicts cover the two-file
+diff. This evidence entry was appended after that review.
+
+Review and verify the final integrated `dev` commit before opening the
+`dev` to `main` release pull request. The adoption trials, effective host
+requirements, repository adoption pin and remote tag availability remain
+unverified in this review.

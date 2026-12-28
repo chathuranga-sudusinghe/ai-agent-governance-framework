@@ -17,6 +17,9 @@ adoption decision takes effect.
 - When generating or updating a project `AGENTS.md`, carry forward all applicable
   framework rules and verify their coverage. Include the writing rule in the project
   file by default and recognize approved adaptations during verification.
+- State mandatory safeguards, permission gates and stop conditions directly in the
+  instruction files that govern each affected path. Existing projects may retain
+  verified direct placement within their effective operational instruction chain.
 - Clarify how agents consult supporting procedures at the recorded framework commit,
   including how to verify a readable local copy.
 - Document the v3.4.0 adoption checks and reuse of applicable project records

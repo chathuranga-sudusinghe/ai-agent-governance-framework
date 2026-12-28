@@ -42,9 +42,11 @@ for source lookups.
    applicability decisions recorded in [§2](#2-verify-current-sources-and-determine-applicability).
    Carry every applicable rule from the approved revision into the project's
    effective instruction chain when creating or updating its `AGENTS.md`. State
-   mandatory safeguards, permission gates and stop conditions directly in `AGENTS.md`
-   and any applicable scoped instructions. Cover other applicable rules directly or
-   through required supporting procedures. Include the
+   mandatory safeguards, permission gates and stop conditions directly in the
+   operational instruction files that govern each affected path. Existing projects
+   may retain verified direct placement within the effective operational instruction
+   chain. Cover other applicable rules directly or through required supporting
+   procedures. Include the
    [human-led documentation rule](governance-core.md#human-led-project-documentation)
    in the project `AGENTS.md` by default when creating or updating it under this
    procedure. Required supporting procedures count toward coverage when agents can
