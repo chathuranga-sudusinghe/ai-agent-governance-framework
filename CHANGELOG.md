@@ -4,7 +4,11 @@ Versions follow [Semantic Versioning](https://semver.org/). Each release is tagg
 
 ## Unreleased
 
-Target release: `v3.4.0`.
+## v3.4.0
+
+This release updates how projects create and update `AGENTS.md` under the
+framework. Projects continue to follow their recorded revision until a new
+adoption decision takes effect.
 
 ### Changed
 
@@ -17,6 +21,9 @@ Target release: `v3.4.0`.
   including how to verify a readable local copy.
 - Document the v3.4.0 adoption checks and reuse of applicable project records
   and verification evidence during an upgrade.
+- Direct README readers to the documentation at their selected release tag.
+- Ignore the repository-root `tmp/` directory used for temporary review files
+  and worktrees.
 
 ## v3.3.0
 
