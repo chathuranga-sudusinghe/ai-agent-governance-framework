@@ -37,11 +37,27 @@ for source lookups.
 
 1. Apply the current [issue, branch and scope workflow](governance-core.md#41-before-any-file-change).
    Agree on how scope will be approved in a new project before agent file changes.
-2. Create or update a compact project `AGENTS.md`. Put applicable mandatory safeguards,
-   permission gates and stop conditions in the effective operational instruction chain.
-   Name required supporting procedures and when to consult them. Add scoped files,
-   adapters or control proposals only where the task or risk calls for them. Only the
-   Owner changes, activates or rolls back live enforcement.
+2. Create or update a compact project `AGENTS.md` from the approved framework revision.
+   Use the common baseline in the adopted Governance Core (§§1–10 and 13) and the
+   applicability decisions recorded in [§2](#2-verify-current-sources-and-determine-applicability).
+   Carry every applicable rule from the approved revision into the project's
+   effective instruction chain when creating or updating its `AGENTS.md`. State
+   mandatory safeguards, permission gates and stop conditions directly in `AGENTS.md`
+   and any applicable scoped instructions. Cover other applicable rules directly or
+   through required supporting procedures. Include the
+   [human-led documentation rule](governance-core.md#human-led-project-documentation)
+   in the project `AGENTS.md` by default when creating or updating it under this
+   procedure. Required supporting procedures count toward coverage when agents can
+   consult them on their permitted paths. Name required procedures and when to
+   consult them. Point to the procedure at the recorded framework commit. Relative
+   links may be used from a verified checkout of that commit when they resolve to
+   the approved procedure there. If the agent cannot read the pinned procedure on
+   its permitted path, provide a local copy. Compare the copy with the file at the
+   recorded commit and record its path and checksum in the adoption record.
+   Add project-specific rules for the project's tasks and risks
+   and record any [approved adaptations](governance-core.md#111-deviations-from-the-common-core).
+   Add scoped files, adapters or control proposals only where the task or risk calls for
+   them. Only the Owner changes, activates or rolls back live enforcement.
 3. Identify the candidate snapshot, checks and limitations for applicable review
    under [core §9](governance-core.md#9-reviews). Scope approval permits implementation.
    The Owner accepts the verified candidate after resolving applicable findings.
@@ -87,10 +103,18 @@ and [when Claude Code reads AGENTS.md](https://code.claude.com/docs/en/memory#wh
   Verify an agent issue-write path under [core §5.7](governance-core.md#57-approved-github-issue-operations)
   or keep the operation Owner-operated. Use manual issue closure unless the Owner has
   verified and authorized a trigger under [core §5.4](governance-core.md#54-commits-and-pull-requests).
-- Inspect the candidate against its scope, mandatory safeguards, links, paths and evidence
-  requirements. Record what passed, failed, was skipped or remains pending. Restrict
-  affected operations when required evidence is missing. Independent, approved work
-  can proceed when its own prerequisites hold.
+- For a generated or updated `AGENTS.md`, check coverage in the effective instruction
+  chain against the common baseline (core §§1–10 and 13) and the applicability decisions
+  recorded in [§2](#2-verify-current-sources-and-determine-applicability). Record coverage
+  by core section where sufficient. Check that the project file includes the human-led
+  documentation rule or that the adoption record identifies an
+  [approved adaptation](governance-core.md#111-deviations-from-the-common-core).
+  Verify that agents can read required procedures for the recorded framework commit
+  on their permitted paths.
+  Inspect the candidate against its scope, mandatory safeguards, links, paths and
+  evidence requirements. Record what passed, failed, was skipped or remains pending.
+  Restrict affected operations when required evidence is missing. Independent, approved
+  work can proceed when its own prerequisites hold.
 
 ## 5. Record adoption and future updates
 
@@ -117,6 +141,13 @@ applicable safeguards or risk, or where relied-on evidence is no longer applicab
 Retain prior approvals, superseded records and negative results.
 
 ## Migrate an existing project
+
+When adopting v3.4.0, apply the generation and verification steps to the updated
+instructions. Include the default human-led documentation rule or record an
+approved adaptation. Check common-rule coverage and access to required procedures
+at the recorded commit. Reuse existing instructions, records and verification
+evidence where they still apply. The existing pin governs until the Owner records
+the new adoption decision.
 
 When adopting a revision that contains the
 [solo-project review procedure](governance-core.md#solo-project-review), compare

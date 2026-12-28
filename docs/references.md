@@ -735,3 +735,79 @@ its own review conditions. Review of the revised candidate remains pending.
 | --- | --- | --- |
 | [Creating diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams#creating-mermaid-diagrams), GitHub | Published living documentation, unversioned | “Creating Mermaid diagrams,” checked 2026-12-26 for the README's fenced flowchart syntax. Verify the candidate diagram in the GitHub preview separately. |
 | [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html), Semantic Versioning project | Published specification | §§7–8, checked 2026-12-26 for the release-version decision. The framework uses its documented adoption interface for compatibility assessment. `v3.3.0` is the Owner-selected target. |
+
+### Issue #44 writing and adoption review
+
+[Issue #44](https://github.com/chathuranga-sudusinghe/ai-agent-governance-framework/issues/44)
+initially targeted `v3.3.1`. The Owner supplied a Claude review dated 2026-12-28 of the
+uncommitted candidate based on `075656f44f8058eaad98bb7901316432103d346d`,
+diff SHA-256 `a0e0e158b3c65ad2cd8a543253e4d8aaeee0a249b72020111514bc854cb538b8`.
+The verdict was **needs changes** for that snapshot. Claude reported that the
+session auto-loaded the candidate `AGENTS.md` and ran `gh release list`, which
+core §5.1 does not explicitly list. The review leaves baseline-only instruction
+loading, live repository controls and trial adoption unverified.
+
+| Finding | Owner-approved disposition |
+| --- | --- |
+| F1 — Tracker scope | Include the adoption procedure and this review record in the approved scope. Record the adoption acceptance criteria in the GitHub issue. Owner tracker update pending at this checkpoint. |
+| F2 — Common-rule coverage | Derive applicable rules from the adopted core and verify coverage against the adoption record. Link directly to the documentation rule. |
+| F3 — Compatibility | Default the writing rule into newly generated project instructions and retain equivalent coverage in existing effective instruction chains. Keep `v3.3.1` as the target, subject to compatibility review of the revised candidate. |
+| F4–F5 — Disclosure and verification | Align the core with the operational writing rule and retain the required verification records. |
+| F6 — Procedure resolution | Verify that supporting procedures resolve to the adopted revision from the adopting project. |
+
+#### Revised review and v3.4.0 target
+
+The Owner updated Issue #44 with the adoption and review-record scope and later
+approved the root `.gitignore` entry `/tmp/` for repository-local temporary work.
+Claude reviewed the combined diff with SHA-256
+`78761f9e941728c5614b7d25572ef3b459d8d52ed44b98ba66f8c2c8d40ffe17` from a clean
+local v3.3.0 worktree. Claude reported that the candidate instruction was absent
+from its loaded instructions. The verdicts for that snapshot were **needs changes**
+and **does not fit v3.3.1**. Claude also reported using a web-fetch helper and
+writing scratch files outside the repository without separate approval.
+
+| Finding | Owner-approved disposition |
+| --- | --- |
+| F1 — Project instructions | The initial disposition covered newly generated instructions. The Owner clarified that the default also applies when an existing `AGENTS.md` is updated using v3.4.0. The adoption procedure checks both cases. |
+| F2 — Disclosure | Use the project declaration by default and retain the existing conditions for document-level detail. |
+| F3 — Procedure access | Use the recorded commit and verify that required procedures are readable on the permitted execution path. Use a verified local copy where needed. |
+| F4 — Traceability | Record the tracker correction and `.gitignore` approval, link this review record from the core, and summarize the adoption behavior in the changelog. |
+
+[Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html#semantic-versioning-specification-semver),
+Semantic Versioning project, published specification, §§6–8, verified 2026-12-28,
+informs the patch and minor release compatibility assessments. Apply it to the framework's documented
+adoption interface. The specification supplies the versioning criteria. Compatibility
+depends on the reviewed text and the supported adoption paths. The Owner selected
+`v3.4.0` for the default writing rule and clarified that both generation and
+updates must cover all applicable rules from the approved revision. The verification
+step checks coverage across the effective instruction chain. The proposed minor
+release classification under §7 remains subject to review of the revised candidate.
+
+#### Follow-up review and approved corrections
+
+Codex implemented the candidate. Claude independently reviewed combined diff
+SHA-256 `adf911cd9609b21386364be148e8a1471c460a32b1296d7377d3bcd048317d6e`
+from the local v3.3.0 review worktree and reported baseline-only instruction loading
+for that session. The verdicts were **needs changes** for Issue #44 and
+**conditionally compatible** for v3.4.0 as a minor release. The Owner approved
+the F1–F7 corrections as one batch and retained the v3.4.0 target.
+
+| Finding | Owner-approved disposition |
+| --- | --- |
+| F1 — Writing default | Verify the writing rule or an approved adaptation under core §11.1. |
+| F2 — Coverage | Verify the common baseline and applicability decisions together. Record coverage by core section where sufficient. |
+| F3 — Upgrade guidance | Describe checks and evidence reuse when the Owner adopts v3.4.0. |
+| F4 — Operational text | State mandatory safeguards, permission gates and stop conditions directly. Cover other applicable rules through operational instructions or required procedures. |
+| F5 — Local copies | Compare the file with the recorded commit and record its path and checksum. |
+| F6 — Relative links | Resolve relative links from a verified checkout of the recorded commit. |
+| F7 — Record wording | Use a durable core reference and identify both release assessments accurately. |
+
+The proposed minor-release rationale rests on fully covering the common rules
+through an adopter's existing instruction chain and preserving approved adaptations.
+The new default and verification apply when the Owner adopts v3.4.0. Review the
+corrected diff before accepting that compatibility assessment.
+
+Fresh independent review, Owner acceptance and verification of the exact release
+candidate remain pending. The local `v3.3.0` tag resolves to
+`a38ceee57d0f743cd92b96d56c3bad8b0152cc07`. Confirm the repository's effective
+adoption pin separately before relying on version-specific review requirements.
